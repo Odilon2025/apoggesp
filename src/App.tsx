@@ -29,6 +29,7 @@ import ObservatorioEvasoesPage from "./pages/ObservatorioEvasoesPage";
 import ObservatorioEstagioProbatorioPage from "./pages/ObservatorioEstagioProbatorioPage";
 
 import LinksUteisPage from "./pages/LinksUteisPage";
+import ClippingPage from "./pages/ClippingPage";
 import OrgaosLotacoesPage from "./pages/OrgaosLotacoesPage";
 import NoticiasPage from "./pages/NoticiasPage";
 import NoticiaDetalhePage from "./pages/NoticiaDetalhePage";
@@ -82,6 +83,7 @@ const App = () => (
             <Route path="/observatorio-estagio-probatorio" element={<ObservatorioEstagioProbatorioPage />} />
 
             <Route path="/links-uteis" element={<LinksUteisPage />} />
+            <Route path="/clipping" element={<ClippingPage />} />
             <Route path="/orgaos-lotacoes" element={<OrgaosLotacoesPage />} />
 
             <Route path="/noticias" element={<NoticiasPage />} />

@@ -212,6 +212,19 @@ export const TABELAS: Record<string, TableSchema> = {
     ],
     resumo: (d) => `[${d?.categoria ?? ""}] ${d?.titulo ?? ""}`,
   },
+  clipping_itens: {
+    table: "clipping_itens",
+    titulo: "Clipping APPGG",
+    descricao: "Matérias da imprensa sobre a carreira APPGG e a APOGESP.",
+    campos: [
+      { key: "veiculo", label: "Veículo", type: "text", required: true },
+      { key: "titulo", label: "Título da matéria", type: "text", required: true },
+      { key: "data", label: "Data (AAAA-MM-DD)", type: "text", required: true },
+      { key: "resumo", label: "Resumo (opcional)", type: "textarea", rows: 3 },
+      { key: "url", label: "Link da matéria", type: "url", required: true },
+    ],
+    resumo: (d) => `${d?.data ?? ""} · ${d?.veiculo ?? ""} — ${d?.titulo ?? ""}`,
+  },
   jurisprudencia_itens: {
     table: "jurisprudencia_itens",
     titulo: "Jurisprudência — Estágio probatório",
