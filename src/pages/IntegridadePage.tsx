@@ -367,7 +367,7 @@ const IntegridadePage = () => {
               )}
             </p>
             <Link
-              to="/atuacao"
+              to="/resultados"
               className="group inline-flex items-center gap-2 px-6 py-3 border border-luxury-border text-sm font-light text-foreground hover:border-gold hover:text-gold transition-colors duration-300"
             >
               <Building2 size={16} strokeWidth={1.5} />

@@ -8,7 +8,7 @@ A APOGESP é uma associação civil independente que reúne os Analistas de Pol�
 
 - [Home](/): Visão geral da carreira APPGG e da APOGESP.
 - [Carreira](/carreira): História, dados demográficos e estrutura da carreira de Analista de Políticas Públicas e Gestão Governamental.
-- [Atuação](/atuacao): Áreas técnicas em que os APPGGs atuam na administração municipal de São Paulo.
+- [Resultados](/resultados): Casos documentados de atuação dos APPGGs na administração municipal de São Paulo.
 - [Notícias](/noticias): Atualizações institucionais e análises sobre gestão pública.
 - [PAI — Planos de Atuação](/planos-atuacao): Planos de atuação institucional e cases de impacto.
 - [Planos Ambientais](/planos-ambientais): Contribuições da carreira para sustentabilidade e meio ambiente.

@@ -287,7 +287,7 @@ const Index = () => {
               </div>
               <div className="lg:col-span-4 lg:text-right">
                 <Link
-                  to="/atuacao"
+                  to="/resultados"
                   className="group inline-flex items-center gap-2 text-sm font-light text-accent hover:text-foreground transition-colors duration-300"
                 >
                   <span>Ver casos de atuação</span>

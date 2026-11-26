@@ -427,7 +427,7 @@ const AtuacaoPage = () => {
 
   return (
     <PageLayout>
-      <SEO title="Atua\u00e7\u00e3o t\u00e9cnica dos APPGGs | APOGESP" description="\u00c1reas em que os Analistas de Pol\u00edticas P\u00fablicas e Gest\u00e3o Governamental atuam na administra\u00e7\u00e3o municipal de S\u00e3o Paulo: inova\u00e7\u00e3o, planejamento, pol\u00edticas sociais." path="/atuacao" />
+      <SEO title="Atua\u00e7\u00e3o t\u00e9cnica dos APPGGs | APOGESP" description="\u00c1reas em que os Analistas de Pol\u00edticas P\u00fablicas e Gest\u00e3o Governamental atuam na administra\u00e7\u00e3o municipal de S\u00e3o Paulo: inova\u00e7\u00e3o, planejamento, pol\u00edticas sociais." path="/resultados" />
       <PageHero
         label={field(f, "atuacao.hero.label", "Capacidade transversal")}
         title={field(f, "atuacao.hero.titulo", "Atuação dos APPGGs")}

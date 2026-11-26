@@ -24,12 +24,18 @@ export const navItems: NavItem[] = [
   },
   {
     label: "Atuação",
-    path: "/atuacao",
+    path: "/planos-atuacao",
     children: [
-      { label: "Casos de atuação", path: "/atuacao", desc: "Capacidade estatal aplicada a políticas e projetos" },
       { label: "Planos de Atuação", path: "/planos-atuacao", desc: "PAI e frentes de trabalho por secretaria" },
       { label: "Integridade e Combate à Corrupção", path: "/integridade", desc: "Prevenção, transparência e controle na gestão municipal" },
       { label: "Sustentabilidade", path: "/sustentabilidade", desc: "Compromissos ambientais e ESG público" },
+    ],
+  },
+  {
+    label: "Resultados",
+    path: "/resultados",
+    children: [
+      { label: "Casos de atuação", path: "/resultados", desc: "Capacidade estatal aplicada a políticas e projetos" },
     ],
   },
   {

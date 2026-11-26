@@ -469,7 +469,7 @@ const CampanhaSalarialPage = () => {
 
           <FadeIn delay={0.4}>
             <Link
-              to="/atuacao"
+              to="/resultados"
               className="group inline-flex items-center gap-2 text-sm font-light text-accent hover:text-foreground transition-colors duration-300 mt-6"
             >
               <span>Veja todos os casos de atuação</span>
