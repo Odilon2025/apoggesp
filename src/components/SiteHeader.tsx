@@ -29,6 +29,7 @@ export const navItems: NavItem[] = [
       { label: "Casos de atuação", path: "/atuacao", desc: "Capacidade estatal aplicada a políticas e projetos" },
       { label: "Planos de Atuação", path: "/planos-atuacao", desc: "PAI e frentes de trabalho por secretaria" },
       { label: "Integridade e Combate à Corrupção", path: "/integridade", desc: "Prevenção, transparência e controle na gestão municipal" },
+      { label: "Sustentabilidade", path: "/sustentabilidade", desc: "Compromissos ambientais e ESG público" },
     ],
   },
   {
@@ -55,7 +56,6 @@ export const navItems: NavItem[] = [
     path: "/apogesp",
     children: [
       { label: "Sobre a APOGESP", path: "/apogesp", desc: "Missão, diretoria e estatuto" },
-      { label: "Sustentabilidade", path: "/sustentabilidade", desc: "Compromissos ambientais e ESG público" },
       { label: "Contato", path: "/contato", desc: "Canais oficiais de comunicação" },
     ],
   },
