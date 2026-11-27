@@ -3,13 +3,15 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import FadeIn from "@/components/FadeIn";
-import AssociadoLayout from "@/components/AssociadoLayout";
+import WikiLayout from "@/components/wiki/WikiLayout";
+import { useAuth } from "@/hooks/useAuth";
 import WikiCommentsDrawer from "@/components/wiki/WikiCommentsDrawer";
 import { getWikiVerbeteBySlug, getComentariosAbertosPorSecao, WikiVerbeteRow } from "@/lib/wiki";
 import { MessageCircle, Link2, ArrowLeft, Check } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
 const WikiVerbetePage = () => {
+  const { user } = useAuth();
   const { slug = "" } = useParams();
   const [verbete, setVerbete] = useState<WikiVerbeteRow | null | undefined>(undefined);
   const [comentarios, setComentarios] = useState<Record<string, number>>({});
@@ -21,6 +23,10 @@ const WikiVerbetePage = () => {
   const [copiado, setCopiado] = useState<string | null>(null);
 
   const recarregarComentarios = () => {
+    if (!user) {
+      setComentarios({});
+      return;
+    }
     getComentariosAbertosPorSecao(slug).then(setComentarios);
   };
 
@@ -28,7 +34,7 @@ const WikiVerbetePage = () => {
     getWikiVerbeteBySlug(slug).then(setVerbete);
     recarregarComentarios();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [slug]);
+  }, [slug, user]);
 
   // Scroll para âncora ao montar
   useEffect(() => {
@@ -47,7 +53,7 @@ const WikiVerbetePage = () => {
   };
 
   const copiarLink = (secaoId: string) => {
-    const url = `${window.location.origin}/area-associado/wiki/${slug}#secao=${secaoId}`;
+    const url = `${window.location.origin}/wiki/${slug}#secao=${secaoId}`;
     navigator.clipboard.writeText(url).then(() => {
       setCopiado(secaoId);
       toast({ title: "Link copiado", description: "Endereço da seção copiado." });
@@ -62,24 +68,24 @@ const WikiVerbetePage = () => {
 
   if (verbete === undefined) {
     return (
-      <AssociadoLayout label="Wiki" titulo="Carregando…">
+      <WikiLayout label="Wiki" titulo="Carregando…">
         <section className="py-20 bg-card min-h-[40vh]" />
-      </AssociadoLayout>
+      </WikiLayout>
     );
   }
   if (verbete === null) {
-    return <Navigate to="/area-associado/wiki" replace />;
+    return <Navigate to="/wiki" replace />;
   }
 
   const d = verbete.dados;
 
   return (
-    <AssociadoLayout label={d.categoria || "Wiki"} titulo={d.titulo} subtitulo={d.resumo}>
+    <WikiLayout label={d.categoria || "Wiki"} titulo={d.titulo} subtitulo={d.resumo}>
       <section className="py-16 md:py-20 bg-card">
         <div className="container max-w-6xl">
           <FadeIn>
             <Link
-              to="/area-associado/wiki"
+              to="/wiki"
               className="inline-flex items-center gap-2 text-[11px] font-sans tracking-luxury uppercase text-text-caption hover:text-foreground transition-colors mb-12"
             >
               <ArrowLeft size={12} strokeWidth={1.5} /> Voltar ao índice
@@ -183,7 +189,7 @@ const WikiVerbetePage = () => {
                       Referências
                     </h2>
                     <ul className="space-y-2">
-                      {d.referencias!.map((r, i) => (
+                      {d.referencias?.map((r, i) => (
                         <li key={i}>
                           <a
                             href={r.url}
@@ -213,7 +219,7 @@ const WikiVerbetePage = () => {
         onOpenChange={(open) => setDrawer((d) => ({ ...d, open }))}
         onChange={recarregarComentarios}
       />
-    </AssociadoLayout>
+    </WikiLayout>
   );
 };
 

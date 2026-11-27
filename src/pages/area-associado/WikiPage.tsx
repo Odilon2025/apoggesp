@@ -2,13 +2,15 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import FadeIn from "@/components/FadeIn";
 import CMSMarkdown from "@/components/CMSMarkdown";
-import AssociadoLayout from "@/components/AssociadoLayout";
+import WikiLayout from "@/components/wiki/WikiLayout";
+import { useAuth } from "@/hooks/useAuth";
 import { usePageFields } from "@/hooks/useCMS";
 import { field } from "@/lib/cms";
 import { getWikiVerbetes, getComentariosAbertosPorVerbete, WikiVerbeteRow } from "@/lib/wiki";
 import { MessageCircle, Search, BookOpen } from "lucide-react";
 
 const WikiPage = () => {
+  const { user } = useAuth();
   const fields = usePageFields("associado_wiki");
   const [verbetes, setVerbetes] = useState<WikiVerbeteRow[]>([]);
   const [comentarios, setComentarios] = useState<Record<string, number>>({});
@@ -16,8 +18,12 @@ const WikiPage = () => {
 
   useEffect(() => {
     getWikiVerbetes().then(setVerbetes);
-    getComentariosAbertosPorVerbete().then(setComentarios);
   }, []);
+
+  useEffect(() => {
+    if (user) getComentariosAbertosPorVerbete().then(setComentarios);
+    else setComentarios({});
+  }, [user]);
 
   const filtrados = useMemo(() => {
     const q = busca.trim().toLowerCase();
@@ -38,7 +44,7 @@ const WikiPage = () => {
     for (const v of filtrados) {
       const c = v.dados.categoria || "Outros";
       if (!map.has(c)) map.set(c, []);
-      map.get(c)!.push(v);
+      map.get(c)?.push(v);
     }
     return Array.from(map.entries()).sort(([a], [b]) => a.localeCompare(b));
   }, [filtrados]);
@@ -49,8 +55,8 @@ const WikiPage = () => {
   );
 
   return (
-    <AssociadoLayout
-      label={field(fields, "hero_label", "Área do Associado")}
+    <WikiLayout
+      label="Conhecimento"
       titulo={field(fields, "hero_titulo", "Wiki da Carreira")}
       subtitulo={field(fields, "hero_subtitulo", "")}
     >
@@ -87,7 +93,7 @@ const WikiPage = () => {
                 {recentes.map((v) => (
                   <Link
                     key={v.id}
-                    to={`/area-associado/wiki/${v.dados.slug}`}
+                    to={`/wiki/${v.dados.slug}`}
                     className="bg-card p-6 hover:bg-card-hover transition-colors group"
                   >
                     <div className="flex items-center justify-between mb-2">
@@ -127,7 +133,7 @@ const WikiPage = () => {
                   {lista.map((v) => (
                     <Link
                       key={v.id}
-                      to={`/area-associado/wiki/${v.dados.slug}`}
+                      to={`/wiki/${v.dados.slug}`}
                       className="bg-card p-6 hover:bg-card-hover transition-colors flex items-start gap-4 group"
                     >
                       <BookOpen size={18} strokeWidth={1.25} className="text-gold mt-1 shrink-0" />
@@ -148,7 +154,7 @@ const WikiPage = () => {
                         )}
                         {(v.dados.tags ?? []).length > 0 && (
                           <div className="flex flex-wrap gap-2 mt-3">
-                            {v.dados.tags!.map((t) => (
+                            {v.dados.tags?.map((t) => (
                               <span
                                 key={t}
                                 className="text-[10px] tracking-luxury uppercase text-text-caption border border-luxury-border px-2 py-0.5"
@@ -167,7 +173,7 @@ const WikiPage = () => {
           </div>
         </div>
       </section>
-    </AssociadoLayout>
+    </WikiLayout>
   );
 };
 

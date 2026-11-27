@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
@@ -43,9 +45,10 @@ export default function WikiCommentsDrawer({
   };
 
   useEffect(() => {
-    if (open) carregar();
+    if (open && user) carregar();
+    if (!user) setNotas([]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, slug, secaoId]);
+  }, [open, slug, secaoId, user]);
 
   const enviar = async () => {
     if (!novo.trim() || !user?.email) return;
@@ -109,6 +112,12 @@ export default function WikiCommentsDrawer({
           </p>
         </SheetHeader>
 
+        {!user ? (
+          <div className="mt-6 space-y-4">
+            <p className="text-sm font-light text-text-body">Comentários disponíveis para associados conectados.</p>
+            <Button asChild variant="outline"><Link to="/area-associado">Entrar na área do associado</Link></Button>
+          </div>
+        ) : <>
         <div className="mt-6 space-y-3">
           <textarea
             value={novo}
@@ -171,6 +180,7 @@ export default function WikiCommentsDrawer({
             );
           })}
         </div>
+        </>}
       </SheetContent>
     </Sheet>
   );
