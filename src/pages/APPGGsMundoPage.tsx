@@ -11,7 +11,7 @@ export default function APPGGsMundoPage() {
   return (
     <PageLayout>
       <SEO title="APPGGs pelo mundo | APOGESP" description="Trajetórias de profissionais de políticas públicas e gestão governamental no Brasil e no exterior." path="/appggs-pelo-mundo" />
-      <PageHero label="Conhecimento" title="APPGGs pelo mundo" subtitle="Trajetórias de políticas públicas e gestão governamental no Brasil e no exterior." />
+      <PageHero label="A carreira" title="APPGGs pelo mundo" subtitle="Trajetórias de políticas públicas e gestão governamental no Brasil e no exterior." />
       <section className="py-16 md:py-24 bg-card">
         <div className="container max-w-6xl">
           {perfis.length === 0 ? <p className="text-text-body text-center">Nenhum perfil publicado ainda.</p> : (
