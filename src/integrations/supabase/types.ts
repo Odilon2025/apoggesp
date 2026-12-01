@@ -27,6 +27,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -66,6 +67,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -98,6 +100,7 @@ export type Database = {
           email: string
           note: string | null
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           email: string
@@ -123,6 +126,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -162,6 +166,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -201,6 +206,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -240,6 +246,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -279,6 +286,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -318,6 +326,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -359,6 +368,7 @@ export type Database = {
           texto: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           alvo: string
           alvo_label?: string | null
@@ -402,6 +412,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -439,6 +450,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -471,6 +483,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -499,6 +512,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -528,6 +542,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -567,6 +582,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -606,6 +622,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -645,6 +662,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -683,6 +701,7 @@ export type Database = {
           sentimento: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           criado_por: string
@@ -734,6 +753,7 @@ export type Database = {
           tipo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           criado_por: string
@@ -772,6 +792,7 @@ export type Database = {
           titulo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           autor: string
           capa_url?: string | null
@@ -806,6 +827,7 @@ export type Database = {
           email: string
           nome: string | null
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           email: string
@@ -831,6 +853,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -870,6 +893,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -909,6 +933,7 @@ export type Database = {
           value_publicado: string | null
           value_rascunho: string | null
         }
+        ComputedFields: never
         Insert: {
           descricao?: string | null
           key: string
@@ -948,6 +973,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -987,6 +1013,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -1022,6 +1049,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           dados_publicado?: Json | null
           dados_rascunho?: Json | null
@@ -1048,6 +1076,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -1077,6 +1106,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -1116,6 +1146,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -1151,6 +1182,7 @@ export type Database = {
           updated_at: string
           votacao_id: string
         }
+        ComputedFields: never
         Insert: {
           autor_email: string
           created_at?: string
@@ -1187,6 +1219,7 @@ export type Database = {
           votante_nome: string | null
           voto: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1226,6 +1259,7 @@ export type Database = {
           titulo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string | null
           created_at?: string
@@ -1261,6 +1295,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dados_publicado?: Json | null
@@ -1297,6 +1332,7 @@ export type Database = {
           tipo: string | null
           value_publicado: string | null
         }
+        ComputedFields: never
         Insert: {
           key?: string | null
           ordem?: number | null
@@ -1320,7 +1356,10 @@ export type Database = {
         Returns: boolean
       }
       discard_field_draft: { Args: { _key: string }; Returns: undefined }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
@@ -1343,7 +1382,7 @@ export type Database = {
       }
       publish_field: { Args: { _key: string }; Returns: undefined }
       publish_page: { Args: { _pagina: string }; Returns: undefined }
-      publish_snapshot: { Args: never; Returns: undefined }
+      publish_snapshot: { Args: Record<PropertyKey, never>; Returns: undefined }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }
         Returns: {
