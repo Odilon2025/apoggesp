@@ -78,6 +78,7 @@ export const getGruposTrabalho = () => fetchList<{ nome: string; tema: string; c
 export const getTransparenciaItens = () => fetchList<{ titulo: string; categoria: string; periodo: string; descricao: string; url: string }>("transparencia_itens");
 export const getLinksUteis = () => fetchList<{ categoria: string; titulo: string; descricao: string; url: string }>("links_uteis_itens");
 export const getClipping = () => fetchList<{ veiculo: string; titulo: string; data: string; resumo?: string; url: string }>("clipping_itens");
+export const getEntrevistas = () => fetchList<{ entrevistado: string; cargo?: string; titulo: string; data: string; resumo?: string; url: string }>("entrevistas_itens");
 export const getJurisprudencia = () => fetchList<{ processo: string; tese: string; aderencia: string; observacao?: string }>("jurisprudencia_itens");
 export type AtlasCarreira = {
   recorte: "Brasil" | "Internacional";

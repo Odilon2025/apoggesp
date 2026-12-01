@@ -225,6 +225,20 @@ export const TABELAS: Record<string, TableSchema> = {
     ],
     resumo: (d) => `${d?.data ?? ""} · ${d?.veiculo ?? ""} — ${d?.titulo ?? ""}`,
   },
+  entrevistas_itens: {
+    table: "entrevistas_itens",
+    titulo: "Entrevistas",
+    descricao: "Entrevistas com APPGGs.",
+    campos: [
+      { key: "entrevistado", label: "Entrevistado(a)", type: "text", required: true },
+      { key: "cargo", label: "Cargo (opcional)", type: "text" },
+      { key: "titulo", label: "Título", type: "text", required: true },
+      { key: "data", label: "Data (AAAA-MM-DD)", type: "text", required: true },
+      { key: "resumo", label: "Resumo (opcional)", type: "textarea", rows: 3 },
+      { key: "url", label: "Link (vídeo, áudio ou texto)", type: "url", required: true },
+    ],
+    resumo: (d) => `${d?.data ?? ""} · ${d?.entrevistado ?? ""} — ${d?.titulo ?? ""}`,
+  },
   jurisprudencia_itens: {
     table: "jurisprudencia_itens",
     titulo: "Jurisprudência — Estágio probatório",
