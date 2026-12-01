@@ -27,7 +27,7 @@ const CIDADE: Record<string, [number, number]> = {
   "Sorocaba (SP)": [-47.46, -23.5], "Leme (SP)": [-47.39, -22.19], "Guararema (SP)": [-46.04, -23.41], "Petrópolis (RJ)": [-43.18, -22.51],
   "São Gonçalo (RJ)": [-43.05, -22.83], "Camaçari (BA)": [-38.32, -12.7], "Vila Velha (ES)": [-40.29, -20.33], "Natal (RN)": [-35.21, -5.79],
   "Rio Largo (AL)": [-35.84, -9.48], "Penedo (AL)": [-36.59, -10.29], "Fraiburgo (SC)": [-50.92, -27.03], "Itaguari (GO)": [-49.6, -15.92],
-  "Itabaiana (SE)": [-37.43, -10.69], "Estância (SE)": [-37.44, -11.27], "Porto Nacional (TO)": [-48.42, -10.71], "Cândido de Abreu (PR)": [-51.33, -24.57],
+  "Itabaiana (SE)": [-37.43, -10.69], "Estância (SE)": [-37.44, -11.27], "Porto Nacional (TO)": [-48.42, -10.71], "Cândido de Abreu (PR)": [-51.33, -24.57], "Guaratuba (PR)": [-48.57, -25.88],
 };
 
 function parse(): Item[] {
@@ -62,7 +62,7 @@ export default function AtlasMapa() {
     items.filter((i) => i.secao === 2 && i.local !== "União").forEach((i) => (m[i.local] ||= []).push(i));
     return m;
   }, [items]);
-  const municipios = items.filter((i) => i.secao === 3 && CIDADE[i.local]);
+  const municipios = items.filter((i) => i.secao === 3 && CIDADE[i.local]).filter((i, n, a) => a.findIndex((x) => x.local === i.local) === n);
 
   const show = (e: React.MouseEvent, titulo: string, lista: Item[]) => {
     const r = (e.currentTarget as Element).closest("[data-atlas]")!.getBoundingClientRect();
