@@ -22,6 +22,20 @@
       "when": 1796083889051,
       "tag": "0002_create_entrevistas_itens",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796084814399,
+      "tag": "0003_create_appggs_mundo",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796084887826,
+      "tag": "0004_protect_appggs_mundo_drafts",
+      "breakpoints": true
     }
   ]
 }

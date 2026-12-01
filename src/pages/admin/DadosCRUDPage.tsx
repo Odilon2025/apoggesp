@@ -8,6 +8,7 @@ import { toast } from "@/hooks/use-toast";
 import { TABELAS } from "./cmsSchemas";
 import { clearCmsCache } from "@/lib/cms";
 import NotasPanel from "@/components/admin/NotasPanel";
+import CMSImageField from "@/components/admin/CMSImageField";
 
 interface Row {
   id: string;
@@ -142,6 +143,9 @@ const Inner = () => {
 
   const renderField = (campo: any) => {
     const val = draft[campo.key] ?? "";
+    if (campo.type === "image") {
+      return <CMSImageField value={val} onChange={(url) => setDraft((current: any) => ({ ...current, [campo.key]: url }))} />;
+    }
     if (campo.type === "select") {
       return (
         <select

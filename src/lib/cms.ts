@@ -79,6 +79,8 @@ export const getTransparenciaItens = () => fetchList<{ titulo: string; categoria
 export const getLinksUteis = () => fetchList<{ categoria: string; titulo: string; descricao: string; url: string }>("links_uteis_itens");
 export const getClipping = () => fetchList<{ veiculo: string; titulo: string; data: string; resumo?: string; url: string }>("clipping_itens");
 export const getEntrevistas = () => fetchList<{ entrevistado: string; cargo?: string; titulo: string; data: string; resumo?: string; url: string }>("entrevistas_itens");
+export type APPGGMundo = { nome: string; pais: string; cargo?: string; carreira?: string; foto: string; credito?: string; minibio: string; url?: string };
+export const getAPPGGsMundo = () => fetchList<APPGGMundo>("appggs_mundo");
 export const getJurisprudencia = () => fetchList<{ processo: string; tese: string; aderencia: string; observacao?: string }>("jurisprudencia_itens");
 export type AtlasCarreira = {
   recorte: "Brasil" | "Internacional";

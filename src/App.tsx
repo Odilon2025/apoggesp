@@ -32,6 +32,7 @@ import ObservatorioEstagioProbatorioPage from "./pages/ObservatorioEstagioProbat
 import LinksUteisPage from "./pages/LinksUteisPage";
 import ClippingPage from "./pages/ClippingPage";
 import EntrevistasPage from "./pages/EntrevistasPage";
+import APPGGsMundoPage from "./pages/APPGGsMundoPage";
 import OrgaosLotacoesPage from "./pages/OrgaosLotacoesPage";
 import NoticiasPage from "./pages/NoticiasPage";
 import NoticiaDetalhePage from "./pages/NoticiaDetalhePage";
@@ -89,6 +90,7 @@ const App = () => (
             <Route path="/links-uteis" element={<LinksUteisPage />} />
             <Route path="/clipping" element={<ClippingPage />} />
             <Route path="/entrevistas" element={<EntrevistasPage />} />
+            <Route path="/appggs-pelo-mundo" element={<APPGGsMundoPage />} />
             <Route path="/orgaos-lotacoes" element={<OrgaosLotacoesPage />} />
 
             <Route path="/noticias" element={<NoticiasPage />} />

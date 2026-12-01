@@ -2,7 +2,7 @@
  * Esquemas dos dados estruturados gerenciados pelo CMS.
  * Cada tabela mapeia para uma lista de campos do JSON `dados`.
  */
-export type FieldType = "text" | "textarea" | "number" | "url" | "select" | "boolean" | "json";
+export type FieldType = "text" | "textarea" | "number" | "url" | "select" | "boolean" | "json" | "image";
 
 export interface FieldDef {
   key: string;
@@ -23,6 +23,22 @@ export interface TableSchema {
 }
 
 export const TABELAS: Record<string, TableSchema> = {
+  appggs_mundo: {
+    table: "appggs_mundo",
+    titulo: "APPGGs pelo mundo",
+    descricao: "Perfis de profissionais da gestão pública no Brasil e no exterior. Identifique a carreira de origem sem presumir equivalência com APPGG.",
+    campos: [
+      { key: "nome", label: "Nome", type: "text", required: true },
+      { key: "pais", label: "País", type: "text", required: true },
+      { key: "cargo", label: "Cargo ou atuação", type: "text" },
+      { key: "carreira", label: "Carreira ou formação de origem", type: "text" },
+      { key: "foto", label: "Foto", type: "image", required: true },
+      { key: "credito", label: "Crédito da foto", type: "text" },
+      { key: "minibio", label: "Minibio", type: "textarea", rows: 5, required: true },
+      { key: "url", label: "Fonte da biografia (opcional)", type: "url" },
+    ],
+    resumo: (d) => `${d?.nome ?? ""} — ${d?.pais ?? ""}`,
+  },
   cronologia_itens: {
     table: "cronologia_itens",
     titulo: "Cronologia",

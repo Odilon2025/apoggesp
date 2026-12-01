@@ -27,6 +27,7 @@ const Inner = () => {
     { to: "/admin/dados/links_uteis_itens", titulo: "Links úteis", desc: "Links externos organizados por categoria." },
     { to: "/admin/dados/clipping_itens", titulo: "Clipping APPGG", desc: "Matérias da imprensa exibidas na página Clipping APPGG." },
     { to: "/admin/dados/entrevistas_itens", titulo: "Entrevistas", desc: "Entrevistas exibidas na página Entrevistas." },
+    { to: "/admin/dados/appggs_mundo", titulo: "APPGGs pelo mundo", desc: "Fotos e minibiografias de profissionais da gestão pública." },
     { to: "/admin/dados/jurisprudencia_itens", titulo: "Jurisprudência — Estágio probatório", desc: "Precedentes exibidos no Observatório do Estágio Probatório." },
     { to: "/admin/dados/atlas_carreiras", titulo: "Atlas PPGG", desc: "Carreiras nacionais e internacionais exibidas na página A Carreira." },
   ];

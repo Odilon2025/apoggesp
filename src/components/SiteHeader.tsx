@@ -48,6 +48,7 @@ export const navItems: NavItem[] = [
       { label: "Observatório do Estágio Probatório", path: "/observatorio-estagio-probatorio", desc: "Avaliação, riscos psicossociais e garantias" },
       { label: "Clipping APPGG", path: "/clipping", desc: "A carreira na imprensa" },
       { label: "Entrevistas", path: "/entrevistas", desc: "Conversas com APPGGs" },
+      { label: "APPGGs pelo mundo", path: "/appggs-pelo-mundo", desc: "Trajetórias da gestão pública" },
       { label: "Links úteis", path: "/links-uteis", desc: "Sistemas, dados abertos e legislação" },
     ],
   },
