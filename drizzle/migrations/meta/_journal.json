@@ -36,6 +36,13 @@
       "when": 1796084887826,
       "tag": "0004_protect_appggs_mundo_drafts",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796085100750,
+      "tag": "0005_secure_publish_cms_all_invoker",
+      "breakpoints": true
     }
   ]
 }
