@@ -1,0 +1,126 @@
+. Carreiras internacionais
+País	Carreira	Microdescrição	Equivalência
+França	Administrateurs de l'État	Corpo interministerial de formulação, coordenação e direção governamental.	Muito alta
+França	Administrateurs territoriaux	Gestão estratégica, políticas públicas e direção de administrações locais.	Muito alta
+França	Attachés territoriaux	Planejamento, implementação e gestão de políticas e serviços municipais.	Muito alta
+Espanha	Administradores Civiles del Estado	Corpo superior generalista de gestão, assessoramento e direção estatal.	Muito alta
+Espanha	Técnicos de Administración General	Assessoramento, planejamento e gestão administrativa municipal.	Alta
+Portugal	Técnico Superior Especialista em Coordenação Transversal de Administração e Políticas Públicas	Planejamento, modernização, coordenação transversal e avaliação governamental.	Muito alta
+Reino Unido	Government Policy Profession	Formulação, implementação e avaliação de políticas públicas.	Alta
+Irlanda	Administrative Officers	Formulação de políticas, pesquisa, assessoramento e gestão administrativa.	Alta
+Alemanha	Höherer nichttechnischer Verwaltungsdienst	Serviço administrativo superior não técnico.	Alta
+Itália	Dirigenti dello Stato	Direção administrativa e implementação de programas governamentais.	Média
+Países Baixos	Algemene Bestuursdienst	Sistema de dirigentes superiores com mobilidade governamental.	Média
+União Europeia	Administrators (AD)	Elaboração, implementação e gestão de políticas europeias.	Alta
+Singapura	Administrative Service	Corpo generalista de coordenação governamental e formação de dirigentes.	Muito alta
+Hong Kong	Administrative Officers	Formulação de políticas, gestão de recursos e coordenação intersetorial.	Muito alta
+Malásia	Pegawai Tadbir dan Diplomatik (PTD)	Políticas públicas, finanças, pessoas, tecnologia e gestão organizacional.	Muito alta
+Índia	Indian Administrative Service (IAS)	Gestão territorial, políticas públicas e direção administrativa.	Muito alta
+Paquistão	Pakistan Administrative Service (PAS)	Administração territorial, coordenação governamental e implementação de políticas.	Muito alta
+Bangladesh	Bangladesh Civil Service — Administration Cadre	Administração geral, coordenação e implementação governamental.	Alta
+Sri Lanka	Sri Lanka Administrative Service	Gestão administrativa e implementação de políticas públicas.	Alta
+Filipinas	Career Executive Service	Sistema profissional de seleção e desenvolvimento de dirigentes públicos.	Média
+Argentina	Cuerpo de Administradores Gubernamentales	Corpo transversal de planejamento, assessoramento e gestão governamental.	Muito alta
+Chile	Sistema de Alta Dirección Pública	Seleção profissional de dirigentes governamentais.	Média
+Peru	Cuerpo de Gerentes Públicos	Gestão profissional de organizações e programas públicos.	Alta
+Colômbia	Carrera Administrativa	Sistema meritocrático que abrange diferentes funções administrativas.	Baixa
+Canadá	Economics and Social Science Services (EC)	Análise socioeconômica, formulação e avaliação de políticas públicas.	Alta
+Canadá	Advanced Policy Analyst Program	Desenvolvimento transversal de profissionais de políticas públicas.	Alta
+Estados Unidos	Management and Program Analysts (0343)	Análise organizacional, avaliação de programas e melhoria administrativa.	Alta
+Estados Unidos	Senior Executive Service	Corpo de dirigentes superiores da administração federal.	Média
+México	Servicio Profesional de Carrera	Sistema de profissionalização e recrutamento da administração federal.	Baixa
+Austrália	Australian Public Service — Generalist Stream	Desenvolvimento de profissionais generalistas em diferentes órgãos.	Alta
+Nova Zelândia	Policy Advisors	Assessoramento, desenvolvimento e avaliação de políticas governamentais.	Alta
+Quênia	Administrative Officers	Coordenação administrativa e implementação de programas governamentais.	Alta
+Nigéria	Planning Officer Cadre	Planejamento governamental e monitoramento de programas.	Média
+
+2. Brasil — União, estados e Distrito Federal
+Ente	Carreira	Microdescrição	Equivalência
+União	Especialista em Políticas Públicas e Gestão Governamental	Formulação, implementação e avaliação de políticas e gestão transversal.	Muito alta
+Acre	Gestor de Políticas Públicas	Planejamento, coordenação e gestão de políticas estaduais.	Muito alta
+Alagoas	Especialista em Gestão Pública	Planejamento e gestão administrativa estadual.	Alta
+Amapá	Analista de Planejamento e Orçamento	Planejamento estratégico e gestão orçamentária.	Média
+Amazonas	Analista de Planejamento e Gestão	Planejamento governamental e gestão de programas.	Alta
+Bahia	Especialista em Políticas Públicas e Gestão Governamental	Gestão transversal, planejamento e modernização administrativa.	Muito alta
+Ceará	Analista de Gestão Pública	Gestão organizacional e aperfeiçoamento da administração estadual.	Alta
+Distrito Federal	Gestor em Políticas Públicas e Gestão Governamental	Coordenação de políticas, gestão administrativa e planejamento governamental.	Muito alta
+Espírito Santo	Especialista em Políticas Públicas e Gestão Governamental	Planejamento, implementação e gestão transversal de políticas públicas.	Muito alta
+Goiás	Gestor Governamental	Coordenação, planejamento e gestão estratégica do Estado.	Muito alta
+Maranhão	Analista de Planejamento e Finanças Públicas	Planejamento governamental, orçamento e finanças públicas.	Média
+Mato Grosso	Gestor Governamental	Formulação de políticas, coordenação e gestão governamental.	Muito alta
+Mato Grosso do Sul	Gestor Organizacional	Gestão de recursos, processos e organizações públicas.	Alta
+Minas Gerais	Especialista em Políticas Públicas e Gestão Governamental	Corpo generalista de planejamento, políticas públicas e gestão estatal.	Muito alta
+Pará	Analista de Gestão Pública	Planejamento e gestão administrativa governamental.	Alta
+Paraíba	Técnico de Políticas Públicas e Gestão Governamental	Desenvolvimento e gestão de políticas e atividades governamentais.	Alta
+Paraná	Agente Profissional — funções administrativas	Atividades profissionais de administração e gestão pública.	Média
+Pernambuco	Gestor Governamental	Planejamento, gestão administrativa e funções do ciclo de gestão.	Muito alta
+Piauí	Gestor Governamental	Planejamento, coordenação e gestão de políticas governamentais.	Muito alta
+Rio de Janeiro	Especialista em Políticas Públicas e Gestão Governamental	Gestão estratégica, formulação e avaliação de políticas públicas.	Muito alta
+Rio Grande do Sul	Analista de Planejamento, Orçamento e Gestão	Planejamento estratégico, orçamento e gestão governamental.	Alta
+Rondônia	Especialista em Políticas Públicas e Gestão Governamental	Planejamento, políticas públicas e gestão transversal.	Muito alta
+Roraima	Analista de Planejamento e Orçamento	Planejamento governamental e gestão orçamentária.	Média
+Santa Catarina*	Analista Técnico em Gestão Pública	Gestão administrativa e desenvolvimento organizacional; referência histórica.	Alta
+São Paulo	Especialista em Políticas Públicas	Formulação, implementação, monitoramento e avaliação de políticas públicas.	Muito alta
+São Paulo	Executivo Público	Planejamento, gestão administrativa e assessoramento governamental.	Alta
+Sergipe	Especialista em Políticas Públicas e Gestão Governamental	Planejamento e gestão transversal de políticas públicas.	Muito alta
+Tocantins*	Gestor Público	Planejamento e gestão administrativa; situação institucional a verificar.	Alta
+Rio Grande do Norte	Não identificada	Carreira estadual equivalente ainda não suficientemente documentada.	Indeterminada
+
+3. Brasil — Municípios
+Os registros municipais, exceto os casos mais bem documentados, constituem referências históricas que precisam ser revalidadas.
+Município	Carreira	Microdescrição	Equivalência
+São Paulo (SP)	Analista de Políticas Públicas e Gestão Governamental	Gestão transversal de políticas, recursos, tecnologia, planejamento e modernização.	Referência
+Niterói (RJ)	Analista de Políticas Públicas e Gestão Governamental	Planejamento, coordenação, implementação e avaliação de políticas municipais.	Muito alta
+Belo Horizonte (MG)	Analista de Planejamento e Gestão Governamental	Planejamento estratégico e gestão governamental municipal.	Muito alta
+Cuiabá (MT)*	Gestor Municipal	Planejamento e gestão da administração municipal.	Alta
+Várzea Grande (MT)*	Gestor Municipal	Gestão administrativa e planejamento municipal.	Alta
+São José dos Campos (SP)*	Gestor Público Municipal	Gestão estratégica e modernização da administração municipal.	Alta
+São Carlos (SP)*	Gestor Público	Planejamento e gestão de programas e recursos municipais.	Alta
+Sorocaba (SP)*	Gestor Administrativo	Gestão organizacional, administrativa e de processos municipais.	Média
+Leme (SP)*	Analista de Gestão Municipal	Planejamento e gestão administrativa municipal.	Alta
+Guararema (SP)*	Analista de Gestão Pública	Análise e gestão de atividades administrativas.	Média
+Petrópolis (RJ)*	Gestor de Políticas Públicas	Planejamento e implementação de políticas municipais.	Muito alta
+São Gonçalo (RJ)*	Analista de Gestão Pública	Planejamento e gestão da administração municipal.	Alta
+Camaçari (BA)*	Gestor de Políticas Públicas	Coordenação e gestão de políticas municipais.	Muito alta
+Vila Velha (ES)*	Especialista em Gestão Pública	Planejamento e aperfeiçoamento da gestão municipal.	Alta
+Natal (RN)*	Especialista em Políticas Públicas e Gestão Municipal	Planejamento, políticas públicas e gestão municipal.	Muito alta
+Rio Largo (AL)*	Gestor Público	Gestão administrativa e planejamento municipal.	Alta
+Penedo (AL)*	Gestor Público	Atividades de administração e gestão municipal.	Média
+Fraiburgo (SC)*	Gestor Público	Planejamento e gestão da administração municipal.	Alta
+Itaguari (GO)*	Gestor Administrativo	Organização e gestão administrativa.	Média
+Itabaiana (SE)*	Analista de Políticas Públicas e Gestão Governamental	Planejamento e gestão de políticas municipais.	Muito alta
+Estância (SE)*	Administrador Público	Gestão de recursos e atividades administrativas.	Média
+Porto Nacional (TO)*	Gestor Público	Planejamento e gestão municipal.	Alta
+Cândido de Abreu (PR)*	Administrador Público	Administração de recursos e processos municipais.	Média
+
+4. Outros equivalentes internacionais potenciais
+Todos os casos desta seção demandam investigação adicional.
+País	Carreira ou estrutura	Microdescrição	Equivalência potencial
+Japão	Comprehensive Service	Recrutamento superior para formulação de políticas e administração nacional.	Alta
+Coreia do Sul	Grade 5 Civil Service — General Administration	Administração superior, planejamento e coordenação de políticas.	Muito alta
+China	Civil Service — Comprehensive Management	Categoria generalista de gestão e administração governamental.	Alta
+Indonésia	Analis Kebijakan	Carreira funcional especializada em análise de políticas públicas.	Alta
+Tailândia	Policy and Plan Analysts	Análise de políticas e planejamento governamental.	Alta
+Vietnã	Chuyên viên	Categoria profissional de assessoramento e gestão administrativa.	Média
+Nepal	Nepal Administration Service	Administração geral, gestão territorial e coordenação governamental.	Alta
+Butão	Royal Civil Service	Sistema profissional de administração e gestão estatal.	Média
+Grécia	Egressos da Escola Nacional de Administração Pública	Formação de quadros superiores para gestão governamental.	Alta
+Polônia	Egressos da Krajowa Szkoła Administracji Publicznej	Formação de burocratas generalistas para a administração estatal.	Alta
+Bélgica	Attachés	Assessoramento, análise e gestão na administração federal.	Alta
+Áustria	Allgemeiner Verwaltungsdienst	Serviço administrativo geral do Estado.	Média
+Finlândia	Senior Government Specialists	Assessoramento especializado e desenvolvimento de políticas públicas.	Alta
+Suécia	Utredare	Investigação, análise e avaliação de políticas governamentais.	Alta
+Noruega	Rådgiver e Seniorrådgiver	Assessoramento técnico e desenvolvimento de políticas públicas.	Alta
+Dinamarca	Fuldmægtig	Profissionais de assessoramento, análise e gestão administrativa.	Alta
+Israel	Civil Service Cadets Program	Formação de quadros profissionais e lideranças governamentais.	Alta
+Marrocos	Administrateurs	Corpo administrativo de planejamento e gestão governamental.	Alta
+Tunísia	Administrateurs civils	Administração superior e coordenação governamental.	Alta
+Senegal	Administrateurs civils	Corpo profissional de administração e gestão estatal.	Muito alta
+Costa do Marfim	Administrateurs civils	Administração geral, coordenação e gestão governamental.	Alta
+Camarões	Administrateurs civils	Administração territorial e gestão governamental.	Alta
+África do Sul	Policy Analysts	Formulação, monitoramento e avaliação de políticas públicas.	Alta
+África do Sul	Senior Management Service	Sistema profissional de direção governamental.	Média
+Ruanda	Planning and Policy Specialists	Planejamento estratégico e desenvolvimento de políticas públicas.	Alta
+Costa Rica	Profesionales del Servicio Civil	Categorias profissionais de gestão e assessoramento estatal.	Média
+República Dominicana	Carrera Administrativa	Sistema profissional de administração pública.	Baixa
+Taiwan	Senior Civil Service — General Administration	Administração superior e coordenação governamental.	Alta

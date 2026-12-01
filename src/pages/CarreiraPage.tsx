@@ -9,6 +9,7 @@ import { field, getAtos, getAtlasCarreiras } from "@/lib/cms";
 import { Scale, ExternalLink, Globe2, MapPin } from "lucide-react";
 import { atosNormativos as atosFallback } from "@/data/atosNormativos";
 import { atlasCarreiras as atlasFallback } from "@/data/atlasCarreiras";
+import AtlasMapa from "@/components/AtlasMapa";
 
 function agruparAtos(items: { categoria: string; titulo: string; descricao: string; url: string }[]) {
   if (!items || items.length === 0) return atosFallback;
@@ -235,6 +236,8 @@ const CarreiraPage = () => {
             </FadeIn>
           </div>
         </div>
+
+        <AtlasMapa />
 
         {(["Brasil", "Internacional"] as const).map((recorte) => {
           const carreiras = atlasItems.filter((item) => item.recorte === recorte);
