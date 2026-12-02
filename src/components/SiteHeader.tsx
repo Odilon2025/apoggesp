@@ -31,6 +31,10 @@ export const navItems: NavItem[] = [
       { label: "Integridade e Combate à Corrupção", path: "/integridade", desc: "Prevenção, transparência e controle na gestão municipal" },
       { label: "Sustentabilidade", path: "/sustentabilidade", desc: "Compromissos ambientais e ESG público" },
       { label: "Inovação Tecnológica", path: "/inovacao-tecnologica", desc: "Transformação digital e dados" },
+      { label: "Planejamento e Eficiência Fiscal", path: "/planejamento-gestao-fiscal", desc: "Metas, gasto e arrecadação" },
+      { label: "Políticas Sociais e Direitos Humanos", path: "/politicas-sociais", desc: "Assistência, infância e inclusão" },
+      { label: "Habitação, Urbanismo e Obras", path: "/habitacao-urbanismo-obras", desc: "Moradia, licenciamento e zeladoria" },
+      { label: "Desestatização e Parcerias", path: "/desestatizacao-parcerias", desc: "Concessões, PPPs e MROSC" },
     ],
   },
   {

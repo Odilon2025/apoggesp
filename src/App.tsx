@@ -1,3 +1,4 @@
+import { PlanejamentoFiscalPage, PoliticasSociaisPage, HabitacaoUrbanismoPage, ParceriasConcessoesPage } from "./pages/EixosTematicosPages";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -70,6 +71,10 @@ const App = () => (
           <Route path="/diversidade" element={<DiversidadePage />} />
           <Route path="/sustentabilidade" element={<SustentabilidadePage />} />
           <Route path="/inovacao-tecnologica" element={<InovacaoTecnologicaPage />} />
+          <Route path="/planejamento-gestao-fiscal" element={<PlanejamentoFiscalPage />} />
+          <Route path="/politicas-sociais" element={<PoliticasSociaisPage />} />
+          <Route path="/habitacao-urbanismo-obras" element={<HabitacaoUrbanismoPage />} />
+          <Route path="/desestatizacao-parcerias" element={<ParceriasConcessoesPage />} />
           <Route path="/area-associado" element={<AreaAssociadoPage />} />
           <Route path="/area-associado/biblioteca" element={<BibliotecaPage />} />
           <Route path="/wiki" element={<WikiPage />} />
