@@ -21,6 +21,7 @@ import TransparenciaPage from "./pages/area-associado/TransparenciaPage";
 import VotacoesPage from "./pages/area-associado/VotacoesPage";
 import DiversidadePage from "./pages/DiversidadePage";
 import SustentabilidadePage from "./pages/SustentabilidadePage";
+import InovacaoTecnologicaPage from "./pages/InovacaoTecnologicaPage";
 import CampanhaSalarialPage from "./pages/CampanhaSalarialPage";
 import CampanhaNomeacaoPage from "./pages/CampanhaNomeacaoPage";
 import PlanosAtuacaoPage from "./pages/PlanosAtuacaoPage";
@@ -68,6 +69,7 @@ const App = () => (
           <Route path="/contato" element={<ContatoPage />} />
           <Route path="/diversidade" element={<DiversidadePage />} />
           <Route path="/sustentabilidade" element={<SustentabilidadePage />} />
+          <Route path="/inovacao-tecnologica" element={<InovacaoTecnologicaPage />} />
           <Route path="/area-associado" element={<AreaAssociadoPage />} />
           <Route path="/area-associado/biblioteca" element={<BibliotecaPage />} />
           <Route path="/wiki" element={<WikiPage />} />

@@ -41,7 +41,7 @@ interface PlanoAtuacao {
   destaques: string[];
 }
 
-const planos: PlanoAtuacao[] = [
+export const planos: PlanoAtuacao[] = [
   {
     sigla: "CGM",
     orgao: "Controladoria Geral do Município",
