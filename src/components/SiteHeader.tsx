@@ -79,10 +79,66 @@ export const navItems: NavItem[] = [
   },
 ];
 
+export const englishNavItems: NavItem[] = [
+  {
+    label: "Career",
+    path: "/carreira",
+    children: [
+      { label: "Overview", path: "/carreira", desc: "History, profile and responsibilities" },
+      { label: "PPGG Atlas", path: "/carreira#atlas-ppgg", desc: "Public management careers in Brazil and abroad" },
+      { label: "APPGGs around the world", path: "/appggs-pelo-mundo", desc: "Public management trajectories" },
+      { label: "Legal framework", path: "/carreira#marco-legal", desc: "Legislation and regulatory acts" },
+    ],
+  },
+  {
+    label: "Our work",
+    path: "/planos-atuacao",
+    children: [
+      { label: "Work plans", path: "/planos-atuacao", desc: "Projects and priorities by municipal agency" },
+      { label: "Integrity and anti-corruption", path: "/integridade", desc: "Prevention, transparency and control" },
+      { label: "Sustainability", path: "/sustentabilidade", desc: "Environmental commitments and public ESG" },
+      { label: "Technological innovation", path: "/inovacao-tecnologica", desc: "Digital transformation and data" },
+      { label: "Planning and fiscal efficiency", path: "/planejamento-gestao-fiscal", desc: "Targets, spending and revenue" },
+      { label: "Social policy and human rights", path: "/politicas-sociais", desc: "Social assistance, early childhood and inclusion" },
+      { label: "Housing, urban development and works", path: "/habitacao-urbanismo-obras", desc: "Housing, licensing and city services" },
+      { label: "Privatization and partnerships", path: "/desestatizacao-parcerias", desc: "Concessions, PPPs and civil society partnerships" },
+    ],
+  },
+  {
+    label: "Results",
+    path: "/resultados",
+    children: [{ label: "Case studies", path: "/resultados", desc: "State capacity applied to policies and projects" }],
+  },
+  {
+    label: "Knowledge",
+    path: "/publicacoes",
+    children: [
+      { label: "Publications", path: "/publicacoes", desc: "Technical notes, studies and documents" },
+      { label: "Career Wiki", path: "/wiki", desc: "Articles and references about the APPGG career" },
+      { label: "Attrition Observatory", path: "/observatorio-evasoes", desc: "Departures, leave and absence indicators" },
+      { label: "Probationary Period Observatory", path: "/observatorio-estagio-probatorio", desc: "Assessment, psychosocial risks and safeguards" },
+      { label: "APPGG press clipping", path: "/clipping", desc: "The career in the media" },
+      { label: "Interviews", path: "/entrevistas", desc: "Conversations with APPGGs" },
+      { label: "Useful links", path: "/links-uteis", desc: "Systems, open data and legislation" },
+    ],
+  },
+  {
+    label: "About",
+    path: "/apogesp",
+    children: [
+      { label: "About APOGESP", path: "/apogesp", desc: "Mission, board and bylaws" },
+      { label: "Contact", path: "/contato", desc: "Official communication channels" },
+    ],
+  },
+  { label: "Members", path: "/area-associado" },
+];
+
 const basePath = (p: string) => p.split("#")[0];
 
 const SiteHeader = () => {
   const location = useLocation();
+  const isEnglish = location.pathname === "/en";
+  const items = isEnglish ? englishNavItems : navItems;
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
@@ -133,13 +189,13 @@ const SiteHeader = () => {
       }`}
     >
       <div className="container flex h-20 items-center justify-between">
-        <Link to="/" className="group flex items-center gap-3" aria-label="APOGESP — página inicial">
+        <Link to={isEnglish ? "/en" : "/"} className="group flex items-center gap-3" aria-label={isEnglish ? "APOGESP — home" : "APOGESP — página inicial"}>
           <img src={logoHor.url} alt="APOGESP" className="h-12 w-auto transition-opacity duration-300 group-hover:opacity-80" />
         </Link>
 
         {/* Desktop nav */}
-        <nav ref={navRef} aria-label="Navegação principal" className="hidden lg:flex items-center gap-8">
-          {navItems.map((item) => {
+        <nav ref={navRef} aria-label={isEnglish ? "Main navigation" : "Navegação principal"} className="hidden lg:flex items-center gap-6 xl:gap-8">
+          {items.map((item) => {
             const active = isGroupActive(item);
             const expanded = openGroup === item.label;
 
@@ -263,16 +319,33 @@ const SiteHeader = () => {
           })}
         </nav>
 
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Menu"
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav"
-          className="lg:hidden p-2 text-text-body hover:text-foreground transition-colors duration-300"
+        <Link
+          to={isEnglish ? "/" : "/en"}
+          aria-label={isEnglish ? "Ver site em português" : "View site in English"}
+          className="hidden lg:inline-flex items-center justify-center border border-luxury-border px-2.5 py-1.5 text-[10px] font-medium tracking-widest text-text-body hover:text-foreground hover:border-gold transition-colors duration-300"
         >
-          {mobileOpen ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
-        </button>
+          {isEnglish ? "PT" : "EN"}
+        </Link>
+
+        {/* Mobile controls */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link
+            to={isEnglish ? "/" : "/en"}
+            aria-label={isEnglish ? "Ver site em português" : "View site in English"}
+            className="px-2 py-2 text-[11px] font-medium tracking-widest text-text-body hover:text-foreground transition-colors duration-300"
+          >
+            {isEnglish ? "PT" : "EN"}
+          </Link>
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            className="p-2 text-text-body hover:text-foreground transition-colors duration-300"
+          >
+            {mobileOpen ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile nav */}
@@ -288,7 +361,7 @@ const SiteHeader = () => {
             className="lg:hidden border-t border-luxury-border bg-card overflow-hidden"
           >
             <div className="px-6 py-6 space-y-1">
-              {navItems.map((item, i) => (
+              {items.map((item, i) => (
                 <motion.div
                   key={item.label}
                   initial={{ opacity: 0, x: -10 }}
