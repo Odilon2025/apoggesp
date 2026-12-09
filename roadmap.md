@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Ampliar o inglês com sete páginas institucionais, navegação e alternância de idioma testadas.
+- [ ] Traduzir integralmente notícias, publicações e demais conteúdos dinâmicos; aguardando margem de créditos para a etapa completa.
+
 - [x] Criar APPGGs pelo mundo com foto, minibio e publicação pelo painel; validar o fluxo.
 
 - [ ] Aplicar a revisão editorial institucional aprovada nas páginas públicas e no conteúdo editável.

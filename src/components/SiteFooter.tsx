@@ -4,7 +4,7 @@ import logoVertNeg from "@/assets/brand/logo-apogesp-vert-neg.png.asset.json";
 
 const SiteFooter = () => {
   const { pathname } = useLocation();
-  const isEnglish = pathname === "/en";
+  const isEnglish = pathname === "/en" || pathname.startsWith("/en/");
   const items = isEnglish ? englishNavItems : navItems;
 
   return (
@@ -25,18 +25,22 @@ const SiteFooter = () => {
           </div>
 
           <div className="md:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-8">
-            {items.filter((item) => item.children).map((item) => (
+            {items.filter((item) => item.path !== "/area-associado").map((item) => (
               <div key={item.label}>
-                <span className="text-[10px] font-medium tracking-luxury uppercase opacity-40 block mb-4">{item.label}</span>
-                <ul className="space-y-3">
-                  {item.children!.map((child) => (
-                    <li key={child.path + child.label}>
-                      <Link to={child.path} className="text-sm font-light opacity-60 hover:opacity-100 transition-opacity duration-300">
-                        {child.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                {item.children ? (
+                  <>
+                    <span className="text-[10px] font-medium tracking-luxury uppercase opacity-40 block mb-4">{item.label}</span>
+                    <ul className="space-y-3">
+                      {item.children.map((child) => (
+                        <li key={child.path + child.label}>
+                          <Link to={child.path} className="text-sm font-light opacity-60 hover:opacity-100 transition-opacity duration-300">{child.label}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <Link to={item.path} className="text-[10px] font-medium tracking-luxury uppercase opacity-40 hover:opacity-100 transition-opacity duration-300">{item.label}</Link>
+                )}
               </div>
             ))}
           </div>

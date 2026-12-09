@@ -125,11 +125,11 @@ const EnglishPage = () => {
                 transition={{ duration: 0.8, delay: 0.35 }}
                 className="mt-10 flex flex-wrap items-center gap-6"
               >
-                <Link to="/carreira" className="group inline-flex items-center gap-2 text-sm font-light text-primary-foreground/80 hover:text-primary-foreground transition-colors duration-300">
+                <Link to="/en/career" className="group inline-flex items-center gap-2 text-sm font-light text-primary-foreground/80 hover:text-primary-foreground transition-colors duration-300">
                   Explore the career <ArrowRight size={14} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform duration-300" />
                 </Link>
                 <span className="text-primary-foreground/15">|</span>
-                <Link to="/resultados" className="group inline-flex items-center gap-2 text-sm font-light text-primary-foreground/50 hover:text-primary-foreground transition-colors duration-300">
+                <Link to="/en/results" className="group inline-flex items-center gap-2 text-sm font-light text-primary-foreground/50 hover:text-primary-foreground transition-colors duration-300">
                   View our results <ArrowRight size={14} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform duration-300" />
                 </Link>
               </motion.div>
@@ -239,9 +239,12 @@ const EnglishPage = () => {
           </FadeIn>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-luxury-border">
             {[
-              { title: "The APPGG career", text: "History, responsibilities, legal framework, profile and international references.", to: "/carreira" },
-              { title: "Results and case studies", text: "Examples of technical work applied to municipal policies and projects.", to: "/resultados" },
-              { title: "Publications and knowledge", text: "Technical notes, research, interviews, press coverage and reference materials.", to: "/publicacoes" },
+              { title: "The APPGG career", text: "History, responsibilities, legal framework and areas of work.", to: "/en/career" },
+              { title: "Our work", text: "Priority themes and Institutional Action Plans across municipal agencies.", to: "/en/work" },
+              { title: "Results and case studies", text: "Examples of technical work applied to municipal policies and projects.", to: "/en/results" },
+              { title: "Publications and knowledge", text: "Technical notes, research, observatories and reference materials.", to: "/en/knowledge" },
+              { title: "Career priorities", text: "Professional recognition, compensation and appointments.", to: "/en/priorities" },
+              { title: "About APOGESP", text: "Mission, objectives, governance and institutional independence.", to: "/en/about" },
             ].map((item, index) => (
               <FadeIn key={item.title} delay={index * 0.08} className="h-full">
                 <Link to={item.to} className="group block h-full bg-card p-8 md:p-10 hover:bg-card-hover transition-colors duration-300">
@@ -275,7 +278,7 @@ const EnglishPage = () => {
             </FadeIn>
           </div>
           <div className="lg:col-span-4 lg:text-right">
-            <Link to="/contato" className="group inline-flex items-center gap-2 text-sm font-light text-accent hover:text-foreground transition-colors duration-300">
+            <Link to="/en/contact" className="group inline-flex items-center gap-2 text-sm font-light text-accent hover:text-foreground transition-colors duration-300">
               Contact APOGESP <ArrowRight size={14} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform duration-300" />
             </Link>
           </div>
