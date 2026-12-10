@@ -1,4 +1,4 @@
-import { PlanejamentoFiscalPage, PoliticasSociaisPage, HabitacaoUrbanismoPage, ParceriasConcessoesPage } from "./pages/EixosTematicosPages";
+import { PlanejamentoFiscalPage, PoliticasSociaisPage, HabitacaoUrbanismoPage, ParceriasConcessoesPage, EnglishThemePage } from "./pages/EixosTematicosPages";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -66,6 +66,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/en" element={<EnglishPage />} />
           <Route path="/en/:section" element={<EnglishSectionPage />} />
+          <Route path="/en/themes/:theme" element={<EnglishThemePage />} />
           <Route path="/carreira" element={<CarreiraPage />} />
           <Route path="/resultados" element={<AtuacaoPage />} />
           <Route path="/atuacao" element={<Navigate to="/resultados" replace />} />

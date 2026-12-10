@@ -6,8 +6,10 @@ import SEO from "@/components/SEO";
 import { usePageFields } from "@/hooks/useCMS";
 import { field } from "@/lib/cms";
 import { planos } from "./PlanosAtuacaoPage";
+import { useParams } from "react-router-dom";
+import NotFound from "./NotFound";
 
-type Cfg = { key: string; path: string; titulo: string; sub: string; intro: string; termos: RegExp; orgaos?: string[] };
+type Cfg = { key: string; path: string; titulo: string; sub: string; intro: string; termos: RegExp; orgaos?: string[]; en?: boolean };
 
 const Eixo = ({ c }: { c: Cfg }) => {
   const f = usePageFields(c.key);
@@ -18,12 +20,12 @@ const Eixo = ({ c }: { c: Cfg }) => {
   return (
     <PageLayout>
       <SEO title={`${c.titulo} | APOGESP`} description={c.sub} path={c.path} />
-      <PageHero label={field(f, `${c.key}.hero.label`, "Atuação")} title={field(f, `${c.key}.hero.titulo`, c.titulo)} subtitle={field(f, `${c.key}.hero.subtitulo`, c.sub)} />
+      <PageHero label={field(f, `${c.key}.hero.label`, c.en ? "Our work" : "Atuação")} title={field(f, `${c.key}.hero.titulo`, c.titulo)} subtitle={field(f, `${c.key}.hero.subtitulo`, c.sub)} />
       <section className="py-16 bg-background">
         <div className="container max-w-3xl">
           <FadeIn>
             <CMSMarkdown fields={f} fieldKey={`${c.key}.intro.texto`} fallback={c.intro} />
-            <p className="mt-6 text-sm text-muted-foreground">{total} projetos em {grupos.length} órgãos</p>
+            <p className="mt-6 text-sm text-muted-foreground">{c.en ? `${total} projects across ${grupos.length} agencies. Project names and descriptions are shown in Portuguese, as in the official plans.` : `${total} projetos em ${grupos.length} órgãos`}</p>
           </FadeIn>
         </div>
       </section>
@@ -54,3 +56,20 @@ export const PlanejamentoFiscalPage = () => <Eixo c={{ key: "planejamento", path
 export const PoliticasSociaisPage = () => <Eixo c={{ key: "sociais", path: "/politicas-sociais", titulo: "Políticas Sociais e Direitos Humanos", sub: "Assistência social, primeira infância, inclusão e direitos humanos.", intro: "APPGGs atuam na gestão de políticas voltadas à população mais vulnerável da cidade." + nota, orgaos: ["SMADS", "SMDHC", "SMPED"], termos: /social|socia|inf[aâ]ncia|crian|direitos|rua|acolhi|defici|vulner|mulher|idos|juventude|racial|viol[eê]ncia|inclus/i }} />;
 export const HabitacaoUrbanismoPage = () => <Eixo c={{ key: "urbanismo", path: "/habitacao-urbanismo-obras", titulo: "Habitação, Urbanismo e Obras", sub: "Habitação de interesse social, regularização, licenciamento, obras e zeladoria.", intro: "APPGGs apoiam a gestão de contratos complexos e a coordenação territorial da cidade." + nota, orgaos: ["SEHAB", "SMUL", "SIURB", "SMSUB"], termos: /habita|moradia|urban|obra|licencia|fundi[aá]ri|zeladoria|subprefeit|territ|edifica|mobilidade|vi[aá]ri/i }} />;
 export const ParceriasConcessoesPage = () => <Eixo c={{ key: "parcerias", path: "/desestatizacao-parcerias", titulo: "Desestatização, Parcerias e Concessões", sub: "Concessões, PPPs, desestatização e parcerias com a sociedade civil.", intro: "APPGGs atuam na estruturação e fiscalização de concessões, PPPs e parcerias." + nota, orgaos: ["SEDP"], termos: /concess|PPP|parceri|desestatiz|privatiz|MROSC|terceiro setor|OSC|conv[eê]nio|contrato|regula/i }} />;
+
+const enNota = " The list gathers the initiatives in the current Institutional Work Plans of municipal agencies.";
+const enThemes: Record<string, Omit<Cfg, "path" | "key" | "en">> = {
+  innovation: { titulo: "Technological Innovation", sub: "Digital transformation, data, information systems and public platforms.", intro: "APPGGs lead digital transformation projects, data governance and the development of public platforms." + enNota, termos: /tecnolog|digital|sistema|plataforma|dados|inova|aplicativo|app|software|intelig|automa|portal/i },
+  fiscal: { titulo: "Planning, Management and Fiscal Efficiency", sub: "Government targets, spending quality, revenue and process governance.", intro: "APPGGs contribute to planning, target monitoring and the quality of municipal public spending." + enNota, termos: /metas|fiscal|gasto|or[cç]ament|arrecada|d[ií]vida|tribut|planejamento|estrat[eé]g|processos|bonifica|desempenho|custos|financ/i },
+  social: { titulo: "Social Policy and Human Rights", sub: "Social assistance, early childhood, inclusion and human rights.", intro: "APPGGs manage policies for the city's most vulnerable populations." + enNota, orgaos: ["SMADS", "SMDHC", "SMPED"], termos: /social|socia|inf[aâ]ncia|crian|direitos|rua|acolhi|defici|vulner|mulher|idos|juventude|racial|viol[eê]ncia|inclus/i },
+  urban: { titulo: "Housing, Urban Development and Public Works", sub: "Social housing, land regularization, licensing, public works and city maintenance.", intro: "APPGGs support the management of complex contracts and the territorial coordination of the city." + enNota, orgaos: ["SEHAB", "SMUL", "SIURB", "SMSUB"], termos: /habita|moradia|urban|obra|licencia|fundi[aá]ri|zeladoria|subprefeit|territ|edifica|mobilidade|vi[aá]ri/i },
+  partnerships: { titulo: "Privatization, Partnerships and Concessions", sub: "Concessions, PPPs, privatization and partnerships with civil society.", intro: "APPGGs structure and oversee concessions, public-private partnerships and civil society partnerships." + enNota, orgaos: ["SEDP"], termos: /concess|PPP|parceri|desestatiz|privatiz|MROSC|terceiro setor|OSC|conv[eê]nio|contrato|regula/i },
+  sustainability: { titulo: "Sustainability", sub: "Environmental commitments, climate policy and public ESG.", intro: "APPGGs coordinate environmental, climate and sustainability initiatives across agencies." + enNota, orgaos: ["SVMA"], termos: /ambient|clim|sustent|verde|res[ií]duo|carbono|energia|[aá]gua|ESG|arboriz/i },
+  integrity: { titulo: "Integrity and Anti-corruption", sub: "Prevention, transparency, internal control, auditing and accountability.", intro: "APPGGs strengthen integrity, transparency and internal control in municipal management." + enNota, orgaos: ["CGM"], termos: /integridade|corrup|transpar|controle|auditor|correg|ouvidor|compliance|[eé]tica|riscos/i },
+};
+export const EnglishThemePage = () => {
+  const { theme = "" } = useParams();
+  const t = enThemes[theme];
+  if (!t) return <NotFound />;
+  return <Eixo key={theme} c={{ ...t, key: `en_${theme}`, path: `/en/themes/${theme}`, en: true }} />;
+};
