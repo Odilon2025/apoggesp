@@ -81,11 +81,11 @@ export const navItems: NavItem[] = [
 ];
 
 export const englishNavItems: NavItem[] = [
-  { label:"Career", path:"/en/career", children:[{label:"Career overview",path:"/en/career"},{label:"Around the world",path:"/en/around-the-world"}] },
-  { label:"Our work", path:"/en/work", children:[{label:"Work plans",path:"/en/work"},{label:"Integrity and anti-corruption",path:"/en/themes/integrity"},{label:"Sustainability",path:"/en/themes/sustainability"},{label:"Technological innovation",path:"/en/themes/innovation"},{label:"Planning and fiscal efficiency",path:"/en/themes/fiscal"},{label:"Social policy and human rights",path:"/en/themes/social"},{label:"Housing and urban development",path:"/en/themes/urban"},{label:"Concessions and partnerships",path:"/en/themes/partnerships"}] },
+  { label:"Career", path:"/en/career", children:[{label:"Career overview",path:"/en/career"},{label:"Career atlas",path:"/en/career-atlas"},{label:"Legal framework",path:"/en/legal-framework"},{label:"Diversity and equity",path:"/en/diversity"},{label:"Around the world",path:"/en/around-the-world"}] },
+  { label:"Our work", path:"/en/work", children:[{label:"Work plans",path:"/en/work"},{label:"Environmental plans",path:"/en/environmental-plans"},{label:"Integrity and anti-corruption",path:"/en/themes/integrity"},{label:"Sustainability",path:"/en/themes/sustainability"},{label:"Technological innovation",path:"/en/themes/innovation"},{label:"Planning and fiscal efficiency",path:"/en/themes/fiscal"},{label:"Social policy and human rights",path:"/en/themes/social"},{label:"Housing and urban development",path:"/en/themes/urban"},{label:"Concessions and partnerships",path:"/en/themes/partnerships"}] },
   { label:"Results",path:"/en/results" },
-  { label:"Knowledge",path:"/en/knowledge", children:[{label:"Knowledge overview",path:"/en/knowledge"},{label:"Publications",path:"/en/publications"},{label:"Career Wiki",path:"/en/wiki"},{label:"News",path:"/en/news"},{label:"Press coverage",path:"/en/clipping"},{label:"Interviews",path:"/en/interviews"},{label:"Useful links",path:"/en/useful-links"}] },
-  { label:"Priorities",path:"/en/priorities" },
+  { label:"Knowledge",path:"/en/knowledge", children:[{label:"Knowledge overview",path:"/en/knowledge"},{label:"Publications",path:"/en/publications"},{label:"Career Wiki",path:"/en/wiki"},{label:"Attrition observatory",path:"/en/attrition"},{label:"Probationary period observatory",path:"/en/probation"},{label:"Agency assignments",path:"/en/assignments"},{label:"News",path:"/en/news"},{label:"Press coverage",path:"/en/clipping"},{label:"Interviews",path:"/en/interviews"},{label:"Useful links",path:"/en/useful-links"}] },
+  { label:"Priorities",path:"/en/priorities",children:[{label:"Professional recognition",path:"/en/priorities"},{label:"Appointments",path:"/en/appointments"}] },
   {label:"About",path:"/en/about",children:[{label:"About APOGESP",path:"/en/about"},{label:"Contact",path:"/en/contact"}]},
   {label:"Members (Portuguese)",path:"/area-associado"},
 ];
@@ -96,7 +96,7 @@ const SiteHeader = () => {
   const location = useLocation();
   const isEnglish = location.pathname === "/en" || location.pathname.startsWith("/en/");
   const items = isEnglish ? englishNavItems : navItems;
-  const alternatePath = equivalentLanguagePath(location.pathname);
+  const alternatePath = equivalentLanguagePath(location.pathname + (location.pathname === "/carreira" ? location.hash : ""));
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);

@@ -6,7 +6,7 @@ import PageHero from "@/components/PageHero";
 import SEO from "@/components/SEO";
 import { getAPPGGsMundo, getClipping, getEntrevistas, getLinksUteis, getPublicacoes } from "@/lib/cms";
 import { getWikiVerbetes } from "@/lib/wiki";
-import { listPublicadas } from "@/lib/noticias";
+import { getBySlug, listPublicadas } from "@/lib/noticias";
 import { translatePublished, isTranslated } from "@/lib/english";
 const date = (value?: string) => { if (!value) return ""; const parsed = new Date(value); return Number.isNaN(parsed.getTime()) ? value : parsed.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
 
@@ -27,7 +27,7 @@ const Shell = ({ section, children, title }: {section:string; children:React.Rea
   return <PageLayout><SEO title={`${title ?? r.title} | APOGESP`} description={r.description} path={`/en/${section}${slug ? `/${slug}` : ""}`} />
     <PageHero label="APOGESP" title={title ?? r.title} subtitle={r.description} />
     <section className="py-16 md:py-24 bg-card"><div className="container max-w-5xl space-y-8">{children}
-      <Link to={r.original} className="inline-flex text-sm text-accent underline">Portuguese version</Link>
+      <Link to={slug && section==="news" ? `/noticias/${slug}` : slug && section==="wiki" ? `/wiki/${slug}` : r.original} className="inline-flex text-sm text-accent underline">Portuguese version</Link>
     </div></section></PageLayout>;
 };
 
@@ -38,9 +38,9 @@ const Card = ({children}:{children:React.ReactNode}) => <article className="bord
 
 export const EnglishNews = () => {
  const {slug} = useParams();
- const q = useQuery({queryKey:["en","news"],queryFn:()=>listPublicadas(100)});
- const items = slug ? (q.data ?? []).filter(n=>n.slug===slug) : (q.data ?? []);
- return <Shell section="news"><Status loading={q.isLoading} error={q.isError} empty={!items.length}/>
+ const q = useQuery({queryKey:["en","news",slug??"all"],queryFn:async()=>slug ? [await getBySlug(slug)].filter((n): n is NonNullable<typeof n>=>n!==null) : listPublicadas(100)});
+ const items = q.data ?? [];
+ return <Shell section="news" title={slug&&items[0]?translatePublished(items[0].titulo):undefined}><Status loading={q.isLoading} error={q.isError} empty={!items.length}/>
  <div className={slug ? "space-y-6" : "grid md:grid-cols-2 gap-5"}>{items.map(n=><Card key={n.id}>
  {n.capa_url && <img src={n.capa_url} alt="" loading="lazy" className="w-full aspect-video object-cover"/>}
  <p className="text-xs text-gold">{date(n.publicado_em)} · {n.autor}</p>

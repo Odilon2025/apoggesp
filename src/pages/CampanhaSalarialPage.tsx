@@ -101,7 +101,7 @@ const projetosAltoImpacto = [
   },
 ];
 
-const tabelaComparativa = [
+export const tabelaComparativa = [
   { ref: "1", appgg: "13.208,14", eppgg: "20.000,00", niteroi: "18.230,97" },
   { ref: "2", appgg: "14.528,96", eppgg: "20.565,95", niteroi: "19.377,87" },
   { ref: "3", appgg: "14.892,18", eppgg: "21.147,92", niteroi: "20.524,74" },

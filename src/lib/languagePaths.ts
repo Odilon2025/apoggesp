@@ -1,6 +1,13 @@
 // Keep the language switch on the equivalent page, including published article slugs.
 export const ptToEn: Record<string,string> = {
   "/": "/en",
+  "/carreira#atlas-ppgg": "/en/career-atlas",
+  "/carreira#marco-legal": "/en/legal-framework",
+  "/diversidade": "/en/diversity",
+  "/observatorio-evasoes": "/en/attrition",
+  "/observatorio-estagio-probatorio": "/en/probation",
+  "/orgaos-lotacoes": "/en/assignments",
+  "/campanha-nomeacao": "/en/appointments",
   "/carreira": "/en/career",
   "/resultados": "/en/results",
   "/atuacao": "/en/results",
