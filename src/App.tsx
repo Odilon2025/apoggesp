@@ -41,6 +41,7 @@ import OrgaosLotacoesPage from "./pages/OrgaosLotacoesPage";
 import NoticiasPage from "./pages/NoticiasPage";
 import NoticiaDetalhePage from "./pages/NoticiaDetalhePage";
 import NoticiasAdminPage from "./pages/admin/NoticiasAdminPage";
+import NoticiasColetaPage from "./pages/admin/NoticiasColetaPage";
 import NoticiaEditorPage from "./pages/admin/NoticiaEditorPage";
 import AdminHubPage from "./pages/admin/AdminHubPage";
 import ConteudoListPage from "./pages/admin/ConteudoListPage";
@@ -109,6 +110,7 @@ const App = () => (
           <Route path="/noticias/:slug" element={<NoticiaDetalhePage />} />
           <Route path="/admin" element={<AdminHubPage />} />
           <Route path="/admin/noticias" element={<NoticiasAdminPage />} />
+          <Route path="/admin/noticias/coleta" element={<NoticiasColetaPage />} />
           <Route path="/admin/noticias/nova" element={<NoticiaEditorPage />} />
           <Route path="/admin/noticias/:id" element={<NoticiaEditorPage />} />
           <Route path="/admin/conteudo" element={<ConteudoListPage />} />

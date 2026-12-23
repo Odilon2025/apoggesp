@@ -44,6 +44,7 @@ const Inner = () => {
             <p className="text-xs font-light text-text-caption mt-1">{user?.email}</p>
           </div>
           <div className="flex gap-3">
+            <Link to="/admin/noticias/coleta" className="text-sm text-accent px-3 py-2">Coleta automática</Link>
             <Link
               to="/admin/noticias/nova"
               className="bg-foreground text-background px-5 py-2 text-sm font-light hover:bg-accent transition-colors"

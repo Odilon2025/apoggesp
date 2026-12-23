@@ -821,6 +821,139 @@ export type Database = {
         }
         Relationships: []
       }
+      noticias_coleta_config: {
+        Row: {
+          cursor_id: number
+          id: number
+          pausado: boolean
+          ultimo_erro: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cursor_id?: number
+          id?: number
+          pausado?: boolean
+          ultimo_erro?: string | null
+          updated_at?: string
+        }
+        Update: {
+          cursor_id?: number
+          id?: number
+          pausado?: boolean
+          ultimo_erro?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      noticias_coleta_execucoes: {
+        Row: {
+          created_at: string
+          descobertos: number
+          dia: string
+          erro: string | null
+          extraidos: number
+          finished_at: string | null
+          id: string
+          nomes: NonNullable<Json>
+          rascunhos: number
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          descobertos?: number
+          dia: string
+          erro?: string | null
+          extraidos?: number
+          finished_at?: string | null
+          id?: string
+          nomes?: NonNullable<Json>
+          rascunhos?: number
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          descobertos?: number
+          dia?: string
+          erro?: string | null
+          extraidos?: number
+          finished_at?: string | null
+          id?: string
+          nomes?: NonNullable<Json>
+          rascunhos?: number
+          status?: string
+        }
+        Relationships: []
+      }
+      noticias_coleta_fontes: {
+        Row: {
+          created_at: string
+          data_fonte: string | null
+          execucao_id: string | null
+          hash: string | null
+          noticia_id: string | null
+          status: string
+          titulo: string | null
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          data_fonte?: string | null
+          execucao_id?: string | null
+          hash?: string | null
+          noticia_id?: string | null
+          status?: string
+          titulo?: string | null
+          url: string
+        }
+        Update: {
+          created_at?: string
+          data_fonte?: string | null
+          execucao_id?: string | null
+          hash?: string | null
+          noticia_id?: string | null
+          status?: string
+          titulo?: string | null
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "noticias_coleta_fontes_execucao_id_fkey"
+            columns: ["execucao_id"]
+            isOneToOne: false
+            referencedRelation: "noticias_coleta_execucoes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "noticias_coleta_fontes_noticia_id_fkey"
+            columns: ["noticia_id"]
+            isOneToOne: false
+            referencedRelation: "noticias"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      noticias_coleta_nomes: {
+        Row: {
+          id: number
+          nome: string
+          orgao: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: never
+          nome: string
+          orgao: string
+        }
+        Update: {
+          id?: never
+          nome?: string
+          orgao?: string
+        }
+        Relationships: []
+      }
       noticias_editores: {
         Row: {
           added_at: string
@@ -1364,6 +1497,10 @@ export type Database = {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
+      iniciar_coleta_noticias: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       is_associate: { Args: { _email: string }; Returns: boolean }
       is_editor: { Args: { _email: string }; Returns: boolean }
       move_to_dlq: {
@@ -1390,6 +1527,20 @@ export type Database = {
           msg_id: number
           read_ct: number
         }[]
+      }
+      retomar_coleta_noticias: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      salvar_rascunho_coleta: {
+        Args: {
+          _conteudo: string
+          _execucao: string
+          _resumo: string
+          _titulo: string
+          _url: string
+        }
+        Returns: string
       }
     }
     Enums: {

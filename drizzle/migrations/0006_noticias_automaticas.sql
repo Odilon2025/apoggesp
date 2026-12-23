@@ -1,0 +1,54 @@
+CREATE TABLE public.noticias_coleta_nomes (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, nome text NOT NULL UNIQUE, orgao text NOT NULL);
+GRANT SELECT ON public.noticias_coleta_nomes TO authenticated;
+GRANT ALL ON public.noticias_coleta_nomes TO service_role;
+ALTER TABLE public.noticias_coleta_nomes ENABLE ROW LEVEL SECURITY;
+CREATE POLICY editor_read ON public.noticias_coleta_nomes FOR SELECT TO authenticated USING ((select public.is_editor(auth.jwt()->>'email')));
+CREATE TABLE public.noticias_coleta_config (id integer PRIMARY KEY DEFAULT 1 CHECK(id=1), pausado boolean NOT NULL DEFAULT true, cursor_id bigint NOT NULL DEFAULT 0, ultimo_erro text, updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.noticias_coleta_config TO authenticated;
+GRANT ALL ON public.noticias_coleta_config TO service_role;
+ALTER TABLE public.noticias_coleta_config ENABLE ROW LEVEL SECURITY;
+CREATE POLICY editor_read ON public.noticias_coleta_config FOR SELECT TO authenticated USING ((select public.is_editor(auth.jwt()->>'email')));
+INSERT INTO public.noticias_coleta_config(id) VALUES(1);
+CREATE TABLE public.noticias_coleta_execucoes (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), dia date NOT NULL UNIQUE, status text NOT NULL DEFAULT 'executando', nomes jsonb NOT NULL DEFAULT '[]', descobertos integer NOT NULL DEFAULT 0, extraidos integer NOT NULL DEFAULT 0, rascunhos integer NOT NULL DEFAULT 0 CHECK(rascunhos BETWEEN 0 AND 2), erro text, created_at timestamptz NOT NULL DEFAULT now(), finished_at timestamptz);
+GRANT SELECT ON public.noticias_coleta_execucoes TO authenticated;
+GRANT ALL ON public.noticias_coleta_execucoes TO service_role;
+ALTER TABLE public.noticias_coleta_execucoes ENABLE ROW LEVEL SECURITY;
+CREATE POLICY editor_read ON public.noticias_coleta_execucoes FOR SELECT TO authenticated USING ((select public.is_editor(auth.jwt()->>'email')));
+CREATE INDEX noticias_coleta_execucoes_created_idx ON public.noticias_coleta_execucoes(created_at DESC);
+CREATE TABLE public.noticias_coleta_fontes (url text PRIMARY KEY, hash text UNIQUE, status text NOT NULL DEFAULT 'descoberto', titulo text, data_fonte text, execucao_id uuid REFERENCES public.noticias_coleta_execucoes(id), noticia_id uuid REFERENCES public.noticias(id) ON DELETE SET NULL, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.noticias_coleta_fontes TO authenticated;
+GRANT ALL ON public.noticias_coleta_fontes TO service_role;
+ALTER TABLE public.noticias_coleta_fontes ENABLE ROW LEVEL SECURITY;
+CREATE POLICY editor_read ON public.noticias_coleta_fontes FOR SELECT TO authenticated USING ((select public.is_editor(auth.jwt()->>'email')));
+CREATE INDEX noticias_coleta_fontes_exec_idx ON public.noticias_coleta_fontes(execucao_id);
+CREATE INDEX noticias_coleta_fontes_noticia_idx ON public.noticias_coleta_fontes(noticia_id);
+CREATE OR REPLACE FUNCTION public.iniciar_coleta_noticias() RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path=public AS $$
+DECLARE c public.noticias_coleta_config; rid uuid; lote jsonb; ultimo bigint;
+BEGIN
+ SELECT * INTO c FROM public.noticias_coleta_config WHERE id=1 FOR UPDATE;
+ IF c.pausado THEN RETURN jsonb_build_object('skip','Coleta pausada'); END IF;
+ IF EXISTS(SELECT 1 FROM public.noticias_coleta_execucoes WHERE status='executando') THEN RETURN jsonb_build_object('skip','Já existe uma coleta em execução'); END IF;
+ INSERT INTO public.noticias_coleta_execucoes(dia) VALUES((now() AT TIME ZONE 'America/Sao_Paulo')::date) ON CONFLICT(dia) DO NOTHING RETURNING id INTO rid;
+ IF rid IS NULL THEN RETURN jsonb_build_object('skip','A rodada de hoje já foi realizada'); END IF;
+ SELECT jsonb_agg(to_jsonb(n) ORDER BY rodada,id), (array_agg(id ORDER BY rodada DESC,id DESC))[1] INTO lote,ultimo FROM (SELECT *,CASE WHEN id>c.cursor_id THEN 0 ELSE 1 END AS rodada FROM public.noticias_coleta_nomes ORDER BY rodada,id LIMIT 5)n;
+ UPDATE public.noticias_coleta_config SET cursor_id=coalesce(ultimo,c.cursor_id),updated_at=now() WHERE id=1;
+ UPDATE public.noticias_coleta_execucoes SET nomes=coalesce(lote,'[]') WHERE id=rid;
+ RETURN jsonb_build_object('id',rid,'nomes',coalesce(lote,'[]'));
+END $$;
+REVOKE ALL ON FUNCTION public.iniciar_coleta_noticias() FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.iniciar_coleta_noticias() TO service_role;
+CREATE OR REPLACE FUNCTION public.salvar_rascunho_coleta(_execucao uuid,_url text,_titulo text,_resumo text,_conteudo text) RETURNS uuid LANGUAGE plpgsql SECURITY INVOKER SET search_path=public AS $$
+DECLARE r public.noticias_coleta_execucoes; nid uuid := gen_random_uuid();
+BEGIN
+ SELECT * INTO r FROM public.noticias_coleta_execucoes WHERE id=_execucao FOR UPDATE;
+ IF r.id IS NULL OR r.status<>'executando' OR r.rascunhos>=2 THEN RAISE EXCEPTION 'Limite ou execução inválida'; END IF;
+ IF (SELECT pausado FROM public.noticias_coleta_config WHERE id=1) THEN RAISE EXCEPTION 'Coleta pausada'; END IF;
+ PERFORM 1 FROM public.noticias_coleta_fontes WHERE url=_url AND execucao_id=_execucao AND status='gerando' FOR UPDATE;
+ IF NOT FOUND THEN RAISE EXCEPTION 'Fonte inválida ou já processada'; END IF;
+ INSERT INTO public.noticias(id,slug,titulo,resumo,conteudo,autor,publicado,publicado_em) VALUES(nid,'coleta-'||nid,_titulo,_resumo,_conteudo,'APOGESP — rascunho para revisão',false,now());
+ UPDATE public.noticias_coleta_fontes SET status='rascunho',noticia_id=nid WHERE url=_url;
+ UPDATE public.noticias_coleta_execucoes SET rascunhos=rascunhos+1 WHERE id=_execucao;
+ RETURN nid;
+END $$;
+REVOKE ALL ON FUNCTION public.salvar_rascunho_coleta(uuid,text,text,text,text) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.salvar_rascunho_coleta(uuid,text,text,text,text) TO service_role;
