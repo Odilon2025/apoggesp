@@ -1,3 +1,8 @@
+import diretoraMariaCamila from "@/assets/diretora-maria-camila.jpg";
+import diretorOdilon from "@/assets/diretor-odilon.jpg";
+import diretorCaio from "@/assets/diretor-caio.jpg";
+import diretorHenrique from "@/assets/diretor-henrique.jpg";
+import diretorJoao from "@/assets/diretor-joao.jpg";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
@@ -47,7 +52,7 @@ const sections: Record<string, Section> = {
       { title: "Digital transformation", text: "Information management, monitoring systems and digital government." },
       { title: "State capacity", text: "Leadership development, team capability and institutional learning." },
     ],
-    note: "Legal documents, the PPGG Atlas and detailed career data are available in the Portuguese career section.",
+    note: "Official legislation remains in Portuguese. Explore the English legal framework, career atlas and assignment dashboard below.",
   },
   work: {
     seo: "Our work",
@@ -69,9 +74,9 @@ const sections: Record<string, Section> = {
       { title: "Social policy and human rights", text: "Social assistance, early childhood, inclusion and human rights.", to: "/en/themes/social" },
       { title: "Housing and urban development", text: "Housing, planning, public works, licensing and city services.", to: "/en/themes/urban" },
       { title: "Concessions and partnerships", text: "Concessions, public-private partnerships and civil society partnerships.", to: "/en/themes/partnerships" },
-      { title: "Work plans by agency", text: "The complete portfolio of projects and priorities by municipal agency.", to: "/planos-atuacao" },
+      { title: "Work plans by agency", text: "The complete portfolio of projects and priorities by municipal agency.", to: "/en/work" },
     ],
-    note: "Theme links open the detailed Portuguese project pages.",
+    note: "Theme pages include links to the underlying institutional work plans.",
   },
   results: {
     seo: "Results and case studies",
@@ -102,19 +107,21 @@ const sections: Record<string, Section> = {
     intro: "A public knowledge base",
     paragraphs: [
       "APOGESP produces and organizes knowledge to support professional development, institutional memory and informed public debate.",
-      "The resources below are currently published in Portuguese. Original documents, references and data definitions are preserved in their source format.",
+      "Explore English versions of the publications index, wiki, useful links and news. Original documents and references are preserved in their source format.",
     ],
     cardsTitle: "Explore the resources",
     cards: [
-      { title: "Publications", text: "Technical notes, studies and documents.", to: "/publicacoes" },
-      { title: "Career Wiki", text: "Collaborative articles and references about the APPGG career.", to: "/wiki" },
-      { title: "Attrition Observatory", text: "Indicators on departures, unpaid leave and other absences.", to: "/observatorio-evasoes" },
-      { title: "Probationary Period Observatory", text: "Competency assessment, psychosocial risks, legal safeguards and case law.", to: "/observatorio-estagio-probatorio" },
-      { title: "Press clipping and interviews", text: "Media coverage and conversations with APPGGs.", to: "/clipping" },
-      { title: "Agencies and assignments", text: "A dashboard of APPGG distribution across municipal agencies.", to: "/orgaos-lotacoes" },
-      { title: "Useful links", text: "Municipal systems, open data and legislation.", to: "/links-uteis" },
+      { title: "Publications", text: "Technical notes, studies and documents.", to: "/en/publications" },
+      { title: "Career Wiki", text: "Collaborative articles and references about the APPGG career.", to: "/en/wiki" },
+      { title: "Attrition Observatory", text: "Indicators on departures, unpaid leave and other absences.", to: "/en/attrition" },
+      { title: "Probationary Period Observatory", text: "Competency assessment, psychosocial risks, legal safeguards and case law.", to: "/en/probation" },
+      { title: "Press coverage", text: "Media coverage of APPGGs.", to: "/en/clipping" },
+      { title: "Interviews", text: "Conversations with APPGGs.", to: "/en/interviews" },
+      { title: "News", text: "Institutional announcements and analysis.", to: "/en/news" },
+      { title: "Agencies and assignments", text: "A dashboard of APPGG distribution across municipal agencies.", to: "/en/assignments" },
+      { title: "Useful links", text: "Municipal systems, open data and legislation.", to: "/en/useful-links" },
     ],
-    note: "These links open content in Portuguese.",
+    note: "Original source documents and detailed institutional research remain available in Portuguese.",
   },
   priorities: {
     seo: "Career priorities",
@@ -130,8 +137,8 @@ const sections: Record<string, Section> = {
     ],
     cardsTitle: "Current institutional agendas",
     cards: [
-      { title: "Professional recognition and compensation", text: "Comparative references, retention risks and evidence on the value of technical management capacity.", to: "/campanha-salarial" },
-      { title: "Appointments", text: "Institutional appreciation for the appointment of successful APPGG candidates.", to: "/campanha-nomeacao" },
+      { title: "Professional recognition and compensation", text: "Comparative references, retention risks and evidence on the value of technical management capacity.", to: "/en/priorities" },
+      { title: "Appointments", text: "Institutional appreciation for the appointment of successful APPGG candidates.", to: "/en/appointments" },
     ],
     note: "Detailed figures, comparative tables and legal references are available in Portuguese.",
   },
@@ -209,6 +216,7 @@ const EnglishSectionPage = () => {
         </div>
       </section>
 
+      {section === "career" && <div className="container py-6 flex flex-wrap gap-6"><Link to="/en/career-atlas" className="text-accent underline">Career atlas</Link><Link to="/en/legal-framework" className="text-accent underline">Legal framework</Link><Link to="/en/diversity" className="text-accent underline">Diversity</Link><Link to="/en/assignments" className="text-accent underline">Agency assignments</Link></div>}
       {section === "career" && (
         <section className="py-16 bg-section-alt border-y border-luxury-border">
           <div className="container grid grid-cols-1 sm:grid-cols-3 gap-10">
@@ -239,9 +247,13 @@ const EnglishSectionPage = () => {
 
       {section === "about" && (
         <section className="py-20 bg-card">
-          <div className="container"><SectionTitle label="Governance" title="Board and councils" /><div className="mt-8 grid md:grid-cols-2 gap-x-12 gap-y-4 text-sm font-light text-text-body">
+          <div className="container"><SectionTitle label="Governance" title="Board and councils" /><div className="mt-8 grid md:grid-cols-2 gap-6">{[{name:"Maria Camila Florêncio Dotto",role:"General Director",img:diretoraMariaCamila,bio:"APPGG since 2017, assigned to PGM. Has 18 years of experience in social projects, public policy, health, education, innovation, technology, transparency, oversight and public participation. Holds a law degree, a master's in law and a doctorate in Public Administration and Government."},
+{name:"Odilon Alves Cândido",role:"Legal Affairs",img:diretorOdilon,bio:"APPGG since 2024, assigned to PGM. A law graduate, lawyer and master's student in Public Management and Policy at FGV, with ten years of public sector experience. Advocates career recognition as a means of strengthening municipal public management."},
+{name:"Caio Rocha",role:"Administrative and Financial Affairs",img:diretorCaio,bio:"APPGG since 2024, assigned to PGM. Chemical engineer and master's graduate in economics with private-sector experience, particularly management consulting. Entered public service to contribute to policies with greater social impact."},
+{name:"Henrique Pougy",role:"Professional Affairs and Continuing Education",img:diretorHenrique,bio:"APPGG since 2016, working with data and analytics at São Paulo City Hall. A social sciences graduate, specialist in Data Science and Big Data, and master's graduate in Intelligent Systems with a focus on Bayesian statistics. Advocates recognition and better working conditions."},
+{name:"João Resende",role:"Institutional Affairs and Communication",img:diretorJoao,bio:"APPGG since 2022, assigned to the Municipal Comptroller General's Office. Sociologist and master's graduate in Public Policy Management, with experience at CGM, Osasco City Hall and the São Paulo State Social Development Department in public transparency, planning and social indicators. Participated in mobilization for appointments from the career's first recruitment competition."}].map(b=><article className="border border-luxury-border p-5 flex gap-4" key={b.name}><img src={b.img} alt={b.name} className="w-24 h-28 object-cover"/><div><h3 className="font-display text-lg">{b.name}</h3><p className="text-xs text-gold mb-2">{b.role}</p><p className="text-sm">{b.bio}</p></div></article>)}</div><p className="text-xs text-text-caption mt-4">Biographies translated from the association’s published Portuguese profiles.</p><div className="mt-8 grid md:grid-cols-2 gap-x-12 gap-y-4 text-sm font-light text-text-body">
             {[
-              ["Maria Camila Florêncio Dotto", "General Director"], ["Odilon Alves Cândido", "Legal Affairs"], ["Caio Rocha", "Administrative and Financial Affairs"], ["Henrique Pougy", "Professional Affairs and Continuing Education"], ["João Resende", "Institutional Affairs and Communication"], ["Ethics Council", "José Carlos Callegari · Mônica de Azevedo Costa Nogara · Nathalia Leone Marco"], ["Audit Council", "Cassiana Montesião de Sousa · Larissa Diana Michelam · Og Oliveira Pinto"],
+              ["Ethics Council", "José Carlos Callegari · Mônica de Azevedo Costa Nogara · Nathalia Leone Marco"], ["Audit Council", "Cassiana Montesião de Sousa · Larissa Diana Michelam · Og Oliveira Pinto"],
             ].map(([name, role]) => <div key={name} className="border-t border-luxury-border pt-4"><span className="block text-foreground">{name}</span><span className="mt-1 block text-xs text-text-caption">{role}</span></div>)}
           </div></div>
         </section>

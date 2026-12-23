@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
+import { equivalentLanguagePath } from "@/lib/languagePaths";
 import logoHor from "@/assets/brand/logo-apogesp-hor.webp.asset.json";
 import { useState, useEffect, useRef } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
@@ -80,20 +81,13 @@ export const navItems: NavItem[] = [
 ];
 
 export const englishNavItems: NavItem[] = [
-  { label: "Career", path: "/en/career" },
-  { label: "Our work", path: "/en/work" },
-  { label: "Results", path: "/en/results" },
-  { label: "Knowledge", path: "/en/knowledge" },
-  { label: "Priorities", path: "/en/priorities" },
-  {
-    label: "About",
-    path: "/en/about",
-    children: [
-      { label: "About APOGESP", path: "/en/about", desc: "Mission, objectives and governance" },
-      { label: "Contact", path: "/en/contact", desc: "Official communication channels" },
-    ],
-  },
-  { label: "Members", path: "/area-associado" },
+  { label:"Career", path:"/en/career", children:[{label:"Career overview",path:"/en/career"},{label:"Career atlas",path:"/en/career-atlas"},{label:"Legal framework",path:"/en/legal-framework"},{label:"Diversity and equity",path:"/en/diversity"},{label:"Around the world",path:"/en/around-the-world"}] },
+  { label:"Our work", path:"/en/work", children:[{label:"Work plans",path:"/en/work"},{label:"Environmental plans",path:"/en/environmental-plans"},{label:"Integrity and anti-corruption",path:"/en/themes/integrity"},{label:"Sustainability",path:"/en/themes/sustainability"},{label:"Technological innovation",path:"/en/themes/innovation"},{label:"Planning and fiscal efficiency",path:"/en/themes/fiscal"},{label:"Social policy and human rights",path:"/en/themes/social"},{label:"Housing and urban development",path:"/en/themes/urban"},{label:"Concessions and partnerships",path:"/en/themes/partnerships"}] },
+  { label:"Results",path:"/en/results" },
+  { label:"Knowledge",path:"/en/knowledge", children:[{label:"Knowledge overview",path:"/en/knowledge"},{label:"Publications",path:"/en/publications"},{label:"Career Wiki",path:"/en/wiki"},{label:"Attrition observatory",path:"/en/attrition"},{label:"Probationary period observatory",path:"/en/probation"},{label:"Agency assignments",path:"/en/assignments"},{label:"News",path:"/en/news"},{label:"Press coverage",path:"/en/clipping"},{label:"Interviews",path:"/en/interviews"},{label:"Useful links",path:"/en/useful-links"}] },
+  { label:"Priorities",path:"/en/priorities",children:[{label:"Professional recognition",path:"/en/priorities"},{label:"Appointments",path:"/en/appointments"}] },
+  {label:"About",path:"/en/about",children:[{label:"About APOGESP",path:"/en/about"},{label:"Contact",path:"/en/contact"}]},
+  {label:"Members (Portuguese)",path:"/area-associado"},
 ];
 
 const basePath = (p: string) => p.split("#")[0];
@@ -102,12 +96,7 @@ const SiteHeader = () => {
   const location = useLocation();
   const isEnglish = location.pathname === "/en" || location.pathname.startsWith("/en/");
   const items = isEnglish ? englishNavItems : navItems;
-  const portuguesePaths: Record<string, string> = {
-    "/en": "/", "/en/career": "/carreira", "/en/work": "/planos-atuacao",
-    "/en/results": "/resultados", "/en/knowledge": "/publicacoes",
-    "/en/priorities": "/campanha-salarial", "/en/about": "/apogesp", "/en/contact": "/contato",
-  };
-  const portuguesePath = portuguesePaths[location.pathname] ?? "/";
+  const alternatePath = equivalentLanguagePath(location.pathname + (location.pathname === "/carreira" ? location.hash : ""));
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
@@ -239,7 +228,7 @@ const SiteHeader = () => {
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2, ease: "easeOut" }}
                       className={`absolute top-full pt-3 z-50 w-[320px] ${
-                        item.label === "A associação" ? "right-0" : "left-0"
+                        (item.label === "A associação" || item.label === "About") ? "right-0" : "left-0"
                       }`}
                     >
                       <div className="bg-card border border-luxury-border shadow-[0_16px_40px_-16px_rgba(0,0,0,0.25)] py-2">
@@ -289,7 +278,7 @@ const SiteHeader = () => {
         </nav>
 
         <Link
-          to={isEnglish ? portuguesePath : "/en"}
+          to={alternatePath}
           aria-label={isEnglish ? "Ver site em português" : "View site in English"}
           className="hidden lg:inline-flex items-center justify-center border border-luxury-border px-2.5 py-1.5 text-[10px] font-medium tracking-widest text-text-body hover:text-foreground hover:border-gold transition-colors duration-300"
         >
@@ -299,7 +288,7 @@ const SiteHeader = () => {
         {/* Mobile controls */}
         <div className="flex items-center gap-2 lg:hidden">
           <Link
-            to={isEnglish ? portuguesePath : "/en"}
+            to={alternatePath}
             aria-label={isEnglish ? "Ver site em português" : "View site in English"}
             className="px-2 py-2 text-[11px] font-medium tracking-widest text-text-body hover:text-foreground transition-colors duration-300"
           >

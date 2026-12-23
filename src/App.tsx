@@ -7,6 +7,10 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 import Index from "./pages/Index";
 import EnglishPage from "./pages/EnglishPage";
+import { EnglishNews, EnglishWiki, EnglishPublications, EnglishLinks, EnglishWorld, EnglishClipping, EnglishInterviews } from "./pages/EnglishResourcesPage";
+import { EnglishResults, EnglishPlans } from "./pages/EnglishPortfolioPage";
+import EnglishAssignmentsPage from "./pages/EnglishAssignmentsPage";
+import { EnglishLegalFramework, EnglishAtlas, EnglishAttrition, EnglishProbation, EnglishDiversity, EnglishAppointments, EnglishRecognition } from "./pages/EnglishInstitutionalPages";
 import EnglishSectionPage from "./pages/EnglishSectionPage";
 import CarreiraPage from "./pages/CarreiraPage";
 import AtuacaoPage from "./pages/AtuacaoPage";
@@ -66,7 +70,27 @@ const App = () => (
           <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/en" element={<EnglishPage />} />
+          <Route path="/en/results" element={<EnglishResults />} />
+          <Route path="/en/work" element={<EnglishPlans />} />
+          <Route path="/en/environmental-plans" element={<EnglishPlans environmental />} />
+          <Route path="/en/assignments" element={<EnglishAssignmentsPage />} />
+          <Route path="/en/legal-framework" element={<EnglishLegalFramework />} />
+          <Route path="/en/career-atlas" element={<EnglishAtlas />} />
+          <Route path="/en/attrition" element={<EnglishAttrition />} />
+          <Route path="/en/probation" element={<EnglishProbation />} />
+          <Route path="/en/diversity" element={<EnglishDiversity />} />
+          <Route path="/en/appointments" element={<EnglishAppointments />} />
+          <Route path="/en/priorities" element={<EnglishRecognition />} />
           <Route path="/en/:section" element={<EnglishSectionPage />} />
+          <Route path="/en/news" element={<EnglishNews />} />
+          <Route path="/en/news/:slug" element={<EnglishNews />} />
+          <Route path="/en/wiki" element={<EnglishWiki />} />
+          <Route path="/en/wiki/:slug" element={<EnglishWiki />} />
+          <Route path="/en/publications" element={<EnglishPublications />} />
+          <Route path="/en/useful-links" element={<EnglishLinks />} />
+          <Route path="/en/around-the-world" element={<EnglishWorld />} />
+          <Route path="/en/clipping" element={<EnglishClipping />} />
+          <Route path="/en/interviews" element={<EnglishInterviews />} />
           <Route path="/en/themes/:theme" element={<EnglishThemePage />} />
           <Route path="/carreira" element={<CarreiraPage />} />
           <Route path="/resultados" element={<AtuacaoPage />} />

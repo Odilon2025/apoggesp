@@ -209,10 +209,10 @@ const EnglishPage = () => {
                 subtitle="The PPGG Atlas compares public management careers internationally and maps equivalent careers across Brazilian states and municipalities."
               />
               <div className="flex flex-wrap gap-6">
-                <Link to="/carreira#atlas-ppgg" className="group inline-flex items-center gap-2 text-sm font-light text-accent hover:text-foreground transition-colors duration-300">
+                <Link to="/en/career-atlas" className="group inline-flex items-center gap-2 text-sm font-light text-accent hover:text-foreground transition-colors duration-300">
                   Open the Atlas <ArrowRight size={14} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform duration-300" />
                 </Link>
-                <Link to="/appggs-pelo-mundo" className="group inline-flex items-center gap-2 text-sm font-light text-accent hover:text-foreground transition-colors duration-300">
+                <Link to="/en/around-the-world" className="group inline-flex items-center gap-2 text-sm font-light text-accent hover:text-foreground transition-colors duration-300">
                   APPGGs around the world <Globe2 size={14} strokeWidth={1.5} />
                 </Link>
               </div>
@@ -255,7 +255,7 @@ const EnglishPage = () => {
               </FadeIn>
             ))}
           </div>
-          <p className="mt-6 text-xs font-light text-text-caption">Detailed resources linked from this overview are currently available in Portuguese.</p>
+          <p className="mt-6 text-xs font-light text-text-caption">Original documents and member-only resources may remain in Portuguese.</p>
         </div>
       </section>
 
