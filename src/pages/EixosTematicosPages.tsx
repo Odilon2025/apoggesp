@@ -4,7 +4,9 @@ import FadeIn from "@/components/FadeIn";
 import CMSMarkdown from "@/components/CMSMarkdown";
 import SEO from "@/components/SEO";
 import { usePageFields } from "@/hooks/useCMS";
-import { field } from "@/lib/cms";
+import { field, getPlanos } from "@/lib/cms";
+import { useQuery } from "@tanstack/react-query";
+import { translatePublished as t, isTranslated } from "@/lib/english";
 import { planos } from "./PlanosAtuacaoPage";
 import { useParams } from "react-router-dom";
 import NotFound from "./NotFound";
@@ -13,7 +15,9 @@ type Cfg = { key: string; path: string; titulo: string; sub: string; intro: stri
 
 const Eixo = ({ c }: { c: Cfg }) => {
   const f = usePageFields(c.key);
-  const grupos = planos
+  const q = useQuery({queryKey:["public","plans"],queryFn:getPlanos,enabled:!!c.en});
+  const source = (c.en ? q.data ?? [] : planos) as typeof planos;
+  const grupos = source
     .map((p) => ({ ...p, projetos: p.projetos.filter((x) => (c.orgaos?.includes(p.sigla) ?? false) || c.termos.test(`${x.nome} ${x.descricao}`)) }))
     .filter((p) => p.projetos.length > 0);
   const total = grupos.reduce((s, g) => s + g.projetos.length, 0);
@@ -25,7 +29,7 @@ const Eixo = ({ c }: { c: Cfg }) => {
         <div className="container max-w-3xl">
           <FadeIn>
             <CMSMarkdown fields={f} fieldKey={`${c.key}.intro.texto`} fallback={c.intro} />
-            <p className="mt-6 text-sm text-muted-foreground">{c.en ? `${total} projects across ${grupos.length} agencies. Project names and descriptions are shown in Portuguese, as in the official plans.` : `${total} projetos em ${grupos.length} órgãos`}</p>
+            <p className="mt-6 text-sm text-muted-foreground">{c.en ? `${total} projects across ${grupos.length} agencies. Based on published institutional work plans.` : `${total} projetos em ${grupos.length} órgãos`}</p>
           </FadeIn>
         </div>
       </section>
@@ -34,12 +38,12 @@ const Eixo = ({ c }: { c: Cfg }) => {
           {grupos.map((g) => (
             <div key={g.sigla} className="h-full border border-border bg-background p-6">
               <p className="text-xs tracking-widest uppercase text-accent">{g.sigla}</p>
-              <h2 className="font-display text-xl text-primary mt-1 mb-4">{g.orgao}</h2>
+              <h2 className="font-display text-xl text-primary mt-1 mb-4">{c.en?t(g.orgao):g.orgao}</h2>
               <ul className="space-y-3">
                 {g.projetos.map((p) => (
                   <li key={p.nome}>
-                    <p className="font-medium text-foreground">{p.nome}</p>
-                    <p className="text-sm text-muted-foreground">{p.descricao}</p>
+                    <p className="font-medium text-foreground">{c.en?t(p.nome):p.nome}</p>
+                    <p className="text-sm text-muted-foreground">{c.en?t(p.descricao):p.descricao}{c.en&&!isTranslated(p.descricao)&&<small className="block" lang="en">English translation pending.</small>}</p>
                   </li>
                 ))}
               </ul>
@@ -59,7 +63,7 @@ export const ParceriasConcessoesPage = () => <Eixo c={{ key: "parcerias", path: 
 
 const enNota = " The list gathers the initiatives in the current Institutional Work Plans of municipal agencies.";
 const enThemes: Record<string, Omit<Cfg, "path" | "key" | "en">> = {
-  innovation: { titulo: "Technological Innovation", sub: "Digital transformation, data, information systems and public platforms.", intro: "APPGGs lead digital transformation projects, data governance and the development of public platforms." + enNota, termos: /tecnolog|digital|sistema|plataforma|dados|inova|aplicativo|app|software|intelig|automa|portal/i },
+  innovation: { titulo: "Technological Innovation", sub: "Digital transformation, data, information systems and public platforms.", intro: "APPGGs contribute to digital transformation projects, data governance and the development of public platforms." + enNota, termos: /tecnolog|digital|sistema|plataforma|dados|inova|aplicativo|app|software|intelig|automa|portal/i },
   fiscal: { titulo: "Planning, Management and Fiscal Efficiency", sub: "Government targets, spending quality, revenue and process governance.", intro: "APPGGs contribute to planning, target monitoring and the quality of municipal public spending." + enNota, termos: /metas|fiscal|gasto|or[cç]ament|arrecada|d[ií]vida|tribut|planejamento|estrat[eé]g|processos|bonifica|desempenho|custos|financ/i },
   social: { titulo: "Social Policy and Human Rights", sub: "Social assistance, early childhood, inclusion and human rights.", intro: "APPGGs manage policies for the city's most vulnerable populations." + enNota, orgaos: ["SMADS", "SMDHC", "SMPED"], termos: /social|socia|inf[aâ]ncia|crian|direitos|rua|acolhi|defici|vulner|mulher|idos|juventude|racial|viol[eê]ncia|inclus/i },
   urban: { titulo: "Housing, Urban Development and Public Works", sub: "Social housing, land regularization, licensing, public works and city maintenance.", intro: "APPGGs support the management of complex contracts and the territorial coordination of the city." + enNota, orgaos: ["SEHAB", "SMUL", "SIURB", "SMSUB"], termos: /habita|moradia|urban|obra|licencia|fundi[aá]ri|zeladoria|subprefeit|territ|edifica|mobilidade|vi[aá]ri/i },

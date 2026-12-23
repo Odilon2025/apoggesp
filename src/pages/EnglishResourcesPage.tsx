@@ -7,11 +7,7 @@ import SEO from "@/components/SEO";
 import { getAPPGGsMundo, getClipping, getEntrevistas, getLinksUteis, getPublicacoes } from "@/lib/cms";
 import { getWikiVerbetes } from "@/lib/wiki";
 import { listPublicadas } from "@/lib/noticias";
-import translations from "@/data/enTranslations.json";
-
-const dictionary = translations as Record<string, string>;
-export const translatePublished = (value: string | undefined | null) => value ? (Object.prototype.hasOwnProperty.call(dictionary, value.trim()) ? dictionary[value.trim()] : value) : "";
-const isTranslated = (value?: string | null) => !value || Object.prototype.hasOwnProperty.call(dictionary, value.trim());
+import { translatePublished, isTranslated } from "@/lib/english";
 const date = (value?: string) => { if (!value) return ""; const parsed = new Date(value); return Number.isNaN(parsed.getTime()) ? value : parsed.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
 
 type Resource = { title: string; description: string; original: string };

@@ -69,7 +69,7 @@ const sections: Record<string, Section> = {
       { title: "Social policy and human rights", text: "Social assistance, early childhood, inclusion and human rights.", to: "/en/themes/social" },
       { title: "Housing and urban development", text: "Housing, planning, public works, licensing and city services.", to: "/en/themes/urban" },
       { title: "Concessions and partnerships", text: "Concessions, public-private partnerships and civil society partnerships.", to: "/en/themes/partnerships" },
-      { title: "Work plans by agency", text: "The complete portfolio of projects and priorities by municipal agency.", to: "/planos-atuacao" },
+      { title: "Work plans by agency", text: "The complete portfolio of projects and priorities by municipal agency.", to: "/en/work" },
     ],
     note: "Theme pages include links to the underlying institutional work plans.",
   },

@@ -8,6 +8,7 @@ import { AuthProvider } from "@/hooks/useAuth";
 import Index from "./pages/Index";
 import EnglishPage from "./pages/EnglishPage";
 import { EnglishNews, EnglishWiki, EnglishPublications, EnglishLinks, EnglishWorld, EnglishClipping, EnglishInterviews } from "./pages/EnglishResourcesPage";
+import { EnglishResults, EnglishPlans } from "./pages/EnglishPortfolioPage";
 import EnglishSectionPage from "./pages/EnglishSectionPage";
 import CarreiraPage from "./pages/CarreiraPage";
 import AtuacaoPage from "./pages/AtuacaoPage";
@@ -67,6 +68,9 @@ const App = () => (
           <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/en" element={<EnglishPage />} />
+          <Route path="/en/results" element={<EnglishResults />} />
+          <Route path="/en/work" element={<EnglishPlans />} />
+          <Route path="/en/environmental-plans" element={<EnglishPlans environmental />} />
           <Route path="/en/:section" element={<EnglishSectionPage />} />
           <Route path="/en/news" element={<EnglishNews />} />
           <Route path="/en/news/:slug" element={<EnglishNews />} />

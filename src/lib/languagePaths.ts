@@ -4,6 +4,7 @@ export const ptToEn: Record<string,string> = {
   "/carreira": "/en/career",
   "/resultados": "/en/results",
   "/atuacao": "/en/results",
+  "/planos-ambientais": "/en/environmental-plans",
   "/planos-atuacao": "/en/work",
   "/publicacoes": "/en/publications",
   "/wiki": "/en/wiki",
