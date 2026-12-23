@@ -212,7 +212,7 @@ const EnglishPage = () => {
                 <Link to="/carreira#atlas-ppgg" className="group inline-flex items-center gap-2 text-sm font-light text-accent hover:text-foreground transition-colors duration-300">
                   Open the Atlas <ArrowRight size={14} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform duration-300" />
                 </Link>
-                <Link to="/appggs-pelo-mundo" className="group inline-flex items-center gap-2 text-sm font-light text-accent hover:text-foreground transition-colors duration-300">
+                <Link to="/en/around-the-world" className="group inline-flex items-center gap-2 text-sm font-light text-accent hover:text-foreground transition-colors duration-300">
                   APPGGs around the world <Globe2 size={14} strokeWidth={1.5} />
                 </Link>
               </div>

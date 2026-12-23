@@ -11,6 +11,10 @@ const PageLayout = ({ children }: PageLayoutProps) => {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    document.documentElement.lang = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "pt-BR";
+  }, [pathname]);
+
+  useEffect(() => {
     if (hash) {
       const id = hash.slice(1);
       const scroll = () => {
